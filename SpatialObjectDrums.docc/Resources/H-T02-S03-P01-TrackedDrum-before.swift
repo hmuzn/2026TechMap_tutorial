@@ -5,16 +5,16 @@ import UIKit
 
 @MainActor
 final class TrackedDrum {
-
+    private static let feedbackHeight: Float = 0.004
     private static let restingOpacity: Float = 0.42
     private static let hitOpacity: Float = 0.9
 
     let id: UUID
     let displayName: String
     let entity = Entity()
-
-
-
+    private let feedback: ModelEntity
+    private let boundsMin: SIMD3<Float>
+    private let boundsMax: SIMD3<Float>
     private let hitPlaneY: Float
     private let hitDetector: HitDetector
     private let audio: AudioFileResource
@@ -23,9 +23,9 @@ final class TrackedDrum {
 
     init(anchor: ObjectAnchor, tuning: DrumTuning) async throws {
         id = anchor.id
-        boundsMin = anchor.boundingBox.min
-        boundsMax = anchor.boundingBox.max
-        hitPlaneY = anchor.boundingBox.max.y + tuning.strikePlaneOffset
+
+
+
         hitDetector = HitDetector(
             boundsMin: anchor.boundingBox.min,
             boundsMax: anchor.boundingBox.max,

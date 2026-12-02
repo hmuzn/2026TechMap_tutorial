@@ -74,8 +74,10 @@ HIGHLIGHTS = {
     "H-T02-S03-P01-TrackedDrum-before.swift": Highlight(
         "TrackedDrum.swift",
         (
-            Span("    private static let feedbackHeight: Float = 0.004"),
-            Span("    private let feedback: ModelEntity", "    private let boundsMax: SIMD3<Float>"),
+            Span(
+                "        boundsMin = anchor.boundingBox.min",
+                "        hitPlaneY = anchor.boundingBox.max.y + tuning.strikePlaneOffset",
+            ),
             Span("        let size = boundsMax - boundsMin", "        )"),
             Span("        feedback.position = [center.x, hitPlaneY, center.z]"),
             Span("        entity.addChild(feedback)", "        entity.transform = Transform(matrix: anchor.originFromAnchorTransform)"),
