@@ -16,6 +16,8 @@ Apple Vision Pro에서 Magic Keyboard 위에 초록색 타격면을 띄웁니다
 
 Object Tracking과 Hand Tracking 실기기 결과는 Simulator에서 검증할 수 없습니다. Simulator는 창 UI와 일반 RealityKit 콘텐츠 확인에만 사용하세요.
 
+Vision Pro가 없다면 장비 설정을 건너뛰고 [키보드에 타격면 붙이기](https://hmuzn.github.io/2026TechMap_tutorial/tutorials/spatialobjectdrums/02-trackobjects/)에서 시작하세요. 다음 장에서는 도식과 좌표 예시로 타격 판정을 읽을 수 있습니다.
+
 ## Magic Keyboard로 실행하기
 
 1. [Apple 공식 샘플 ZIP](https://docs-assets.developer.apple.com/published/d76adf975589/ExploringObjectTrackingWithARKit.zip)을 풀고 `Reference Objects/Apple_Magic_Keyboard.referenceobject`를 이 저장소의 `SpatialObjectDrums/Resources/ReferenceObjects/` 폴더로 복사합니다. 파일 이름은 그대로 둡니다.
@@ -103,7 +105,7 @@ make validate
 
 DocC의 기본 데스크톱 렌더러는 빠른 스크롤로 활성선을 건너뛰면 이전 STEP을 유지할 수 있고, STEP이 바뀌어도 긴 코드 파일의 첫 강조 행까지 코드 패널을 자동으로 이동하지 않습니다. `make preview-docc`로 여는 브라우저 미리보기와 공개 Pages 아티팩트는 화면 높이 35% 지점에 가장 가까운 STEP을 스크롤할 때마다 다시 계산하고, 활성 STEP의 강조 구간이 코드 패널 안에 보이도록 최소한으로 이동합니다. 오른쪽 코드 패널 위에서 세로로 스크롤해도 페이지의 다음·이전 STEP으로 진행하며, 전체 코드를 따로 살펴볼 때는 코드 패널의 스크롤 막대를 직접 드래그할 수 있습니다. 모바일 레이아웃은 DocC가 기본 제공하는 강조 구간 미리보기를 그대로 사용합니다. Xcode의 Developer Documentation 창은 내장 렌더러를 사용하므로 이 웹 전용 스크롤 보정 없이 STEP별 강조만 표시합니다.
 
-타격 판정 그림은 앱 코드의 좌표와 교차 조건을 설명한 도식입니다. 선택 장의 템플릿 화면은 Create ML 6.2에서 캡처했습니다.
+Finder의 공식 ZIP 파일, Xcode 26.6의 리소스 목록, Create ML 6.2의 템플릿과 학습 설정을 실제 화면으로 캡처했습니다. Create ML 설정 화면의 3D 오브젝트는 조작 위치와 치수를 설명하는 예시 모델입니다. 추적과 타격 그림은 코드의 동작을 설명하는 도식입니다.
 
 Xcode에서 **Product > Build Documentation**을 선택해 최종 렌더링을 확인하세요. Pull Request에서는 빌드만 검증하고, 공개 Pages 배포는 `main`의 검증이 성공했을 때만 실행합니다.
 
@@ -111,7 +113,7 @@ Xcode에서 **Product > Build Documentation**을 선택해 최종 렌더링을 �
 
 타격 판정은 ARKit과 분리된 `HitDetector`로 구현해 정상 하향 통과, 역방향 이동, 영역 밖 통과, 느린 움직임, 오래되거나 비정상적으로 큰 좌표 변화를 단위 테스트합니다. 앱의 **연주 감도 설정**에서 타격면 높이, 최소 타격 속도, 양손별 연타 간격과 타격면 표시 여부를 실물·사용자에 맞게 조절할 수 있습니다.
 
-실기기 검증은 [`TESTING.md`](TESTING.md)의 체크리스트와 측정표를 사용합니다. Xcode·visionOS 빌드, 키보드 모델, 조도, 첫 인식 시간, 100회 타격 누락·오인식, 양손 연타와 추적 복구 결과를 함께 기록하세요.
+GitHub Actions는 Xcode 27에서 자동 설치와 ZIP 수동 설치를 별도 체크아웃으로 빌드하고, DocC의 장·섹션·단계 및 이미지와 코드 강조가 아카이브에 들어 있는지 검사합니다. 기기에서 추적·타격·음향을 확인할 때는 기존 체크리스트를 사용할 수 있습니다. [자동 검증 기록](https://github.com/hmuzn/2026TechMap_tutorial/actions/workflows/validate-docc.yml) · [실기기 체크리스트](TESTING.md)
 
 ## Apple 샘플 라이선스
 
@@ -119,6 +121,6 @@ Magic Keyboard Reference Object는 Apple 공식 샘플에서 사용자가 직접
 
 ## 출처와 프로젝트 라이선스
 
-Apple 샘플은 Magic Keyboard의 학습된 Reference Object와 ARKit 물체 추적 예제를 제공합니다. 이 프로젝트는 키보드에 타격면을 붙이고, 손가락이 그 면을 지나는지 판정해 공간 음향과 시각 피드백으로 연결합니다.
+뮤와 퓨라의 프로젝트는 Magic Keyboard의 추적 결과에 타격면을 붙이고, 검지의 통과를 공간 음향과 시각 피드백으로 연결합니다. Apple은 사전 학습된 Magic Keyboard Reference Object와 ARKit 물체 추적 예제를 제공합니다. [프로젝트 작성 이력](https://github.com/hmuzn/2026TechMap_tutorial/commits/main/) · [Apple 샘플 문서](https://developer.apple.com/documentation/visionos/exploring_object_tracking_with_arkit)
 
 이 저장소에는 프로젝트 전체에 적용되는 별도의 오픈 소스 라이선스가 아직 선언되어 있지 않습니다. 공개 열람은 코드, 문서, 이미지 또는 오디오의 재사용 허가를 의미하지 않습니다. Apple이 제공하는 샘플과 Reference Object에는 위의 별도 Apple 라이선스가 적용됩니다.

@@ -1,6 +1,6 @@
 @Tutorial(time: 15) {
     @Intro(title: "Magic Keyboard로 첫 추적 확인하기") {
-        준비된 Xcode 프로젝트를 Apple Vision Pro에서 실행합니다. 키보드 위에 초록색 면이 나타나면 첫 추적에 성공한 것입니다.
+        준비된 Xcode 프로젝트를 Apple Vision Pro에서 실행합니다. 키보드 위에 초록색 면이 나타나면 첫 추적에 성공한 것입니다. 기기 없이 볼 때는 <doc:02-TrackObjects>와 <doc:03-PlayDrums>에서 코드와 도식으로 시작하세요.
     }
 
     @Section(title: "Apple 공식 추적 파일 준비하기") {
@@ -9,7 +9,7 @@
 
             Apple이 학습한 `.referenceobject` 파일은 ARKit이 실물 키보드를 알아보는 데 쓰는 데이터입니다. 이 장에서는 그 파일을 내려받아 사용합니다.
 
-            터미널을 쓰는 경우, 아래에서 실습 프로젝트만 받은 뒤 `Makefile`이 있는 폴더에서 `make install-magic-keyboard`를 실행하면 Apple ZIP 다운로드와 파일 복사를 한 번에 할 수 있습니다.
+            아래의 Finder 절차와 터미널 설치 중 하나를 선택하세요. 터미널에서는 실습 프로젝트를 받은 뒤 `Makefile`이 있는 폴더에서 `make install-magic-keyboard`를 실행하면 공식 파일이 같은 위치에 설치됩니다.
         }
 
         @Steps {
@@ -21,13 +21,15 @@
             }
             @Step {
                 **추적 파일 복사하기.** 압축을 푼 폴더의 `Reference Objects/Apple_Magic_Keyboard.referenceobject`를 실습 프로젝트의 `SpatialObjectDrums/Resources/ReferenceObjects/`에 복사합니다. 제공된 Xcode 프로젝트는 이 파일 이름과 경로를 이미 참조합니다.
+
+                @Image(source: "finder-magic-keyboard-reference.png", alt: "Apple 샘플을 풀어 Finder로 연 Reference Objects 폴더와 Apple_Magic_Keyboard.referenceobject 파일")
             }
         }
     }
 
     @Section(title: "Magic Keyboard로 첫 실행 점검") {
         @ContentAndMedia {
-            실물 인식은 Apple Vision Pro에서 확인합니다. 기기가 없어도 Simulator로 앱 창을 살펴보고, <doc:02-TrackObjects>와 <doc:03-PlayDrums>에서 코드와 도식으로 동작 원리를 읽을 수 있습니다.
+            실물 인식과 손 추적은 Apple Vision Pro에서 확인합니다. 앱 창만 보고 싶다면 공식 파일을 복사한 후 Xcode 실행 목록에서 **visionOS 27 Simulator**를 골라 **Run**을 누르세요.
         }
 
         @Steps {
@@ -38,7 +40,9 @@
                 **초록색 면 확인하기.** 앱 창의 **연주 감도 설정**에서 **초록색 타격면 표시**가 켜져 있는지 확인합니다. 키보드를 밝은 테이블 위에 놓고 **Start Drumming**을 누릅니다. 손 추적과 주변 공간 접근 요청을 허용한 뒤, 키보드 윗면 가까이에 초록색 면이 생기는지 살펴보세요.
             }
             @Step {
-                **막혔을 때 확인하기.** 빌드 오류에 파일 누락이 표시되면 위의 파일 이름과 복사 위치를 확인합니다. 앱이 열렸는데 면이 안 보이면 권한과 조명을 확인하고 키보드 윗면과 옆면을 보여 줍니다. Apple 샘플과 외형이 다른 키보드나 다른 물체를 추적하려면 <doc:04-TrainReferenceObject>로 이동하세요.
+                **막혔을 때 확인하기.** 파일 누락 오류가 나면 복사 위치와 이름부터 확인하세요. **SpatialObjectDrums** 타깃의 **Build Phases → Copy Bundle Resources**에서 공식 파일 항목을 확인할 수 있습니다(Xcode 26.6 캡처). 앱이 열렸는데 면이 안 보이면 권한과 조명을 확인하고 키보드 윗면과 옆면을 보여 주세요. 샘플과 외형이 다른 물체는 <doc:04-TrainReferenceObject>를 참고하세요.
+
+                @Image(source: "xcode-copy-bundle-resources.png", alt: "Xcode의 SpatialObjectDrums 앱 타깃에서 Build Phases를 열고 Copy Bundle Resources의 Apple_Magic_Keyboard.referenceobject 위치를 보여 주는 화면")
             }
         }
     }

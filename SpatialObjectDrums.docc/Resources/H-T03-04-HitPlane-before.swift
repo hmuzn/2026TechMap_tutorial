@@ -12,13 +12,13 @@ struct HitDetector: Sendable {
         elapsedSeconds: Float,
         tuning: DrumTuning
     ) -> Float? {
-        guard elapsedSeconds > 0,
-            elapsedSeconds <= tuning.maximumSampleInterval
-        else { return nil }
 
-        let movement = current - previous
-        let distance = simd_length(movement)
-        guard distance <= tuning.maximumSampleDistance else { return nil }
+
+
+
+
+
+
 
 
 

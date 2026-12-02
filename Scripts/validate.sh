@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
 cd "$project_root"
 
 fail() {
@@ -24,6 +24,7 @@ README.md
 Makefile
 project.yml
 Scripts/generate_docc_highlights.py
+Scripts/check_docc_tutorial_structure.py
 Scripts/docc-step-highlight-scroll.js
 Scripts/generate_project.sh
 Scripts/inject_docc_step_highlight_scroll.py
@@ -47,10 +48,6 @@ SpatialObjectDrums.docc/SpatialObjectDrums.tutorial
 SpatialObjectDrums.docc/Resources/reference-object-training-pipeline.svg
 SpatialObjectDrums.docc/Resources/reference-object-training-pipeline.png
 SpatialObjectDrums.docc/Resources/create-ml-object-tracking-template.png
-SpatialObjectDrums.docc/Tutorials/01-Prepare.tutorial
-SpatialObjectDrums.docc/Tutorials/02-TrackObjects.tutorial
-SpatialObjectDrums.docc/Tutorials/03-PlayDrums.tutorial
-SpatialObjectDrums.docc/Tutorials/04-TrainReferenceObject.tutorial
 SpatialObjectDrums.xcodeproj/project.pbxproj
 SpatialObjectDrums.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 SpatialObjectDrums.xcodeproj/xcshareddata/xcschemes/SpatialObjectDrums.xcscheme
@@ -113,10 +110,6 @@ require_text 'activationRatio = 0.35' Scripts/docc-step-highlight-scroll.js
 
 for audio in wood-block.wav percussion-fx.wav; do
     [ -s "SpatialObjectDrums/Resources/Audio/$audio" ] || fail "오디오 파일이 비어 있습니다: $audio"
-done
-
-for tutorial in 01-Prepare 02-TrackObjects 03-PlayDrums 04-TrainReferenceObject; do
-    require_text "doc:$tutorial" SpatialObjectDrums.docc/SpatialObjectDrums.tutorial
 done
 
 code_count=$(grep -h '@Code(' SpatialObjectDrums.docc/Tutorials/*.tutorial | wc -l | tr -d ' ')
@@ -189,6 +182,7 @@ if [ -n "$developer_directory" ]; then
             --fallback-bundle-version 1.0 \
             --output-path "$validation_directory/DocCArchive" \
             --warnings-as-errors
+        python3 Scripts/check_docc_tutorial_structure.py "$validation_directory/DocCArchive"
         ./Scripts/patch_docc_tutorial_step_sync.py "$validation_directory/DocCArchive" >/dev/null
         ./Scripts/patch_docc_tutorial_step_sync.py "$validation_directory/DocCArchive" --check >/dev/null
         ./Scripts/inject_docc_step_highlight_scroll.py "$validation_directory/DocCArchive" >/dev/null
@@ -228,6 +222,8 @@ else
     fi
 fi
 
-git diff --check || fail "공백 또는 패치 형식 오류가 있습니다."
+if repository_root=$(git rev-parse --show-toplevel 2>/dev/null) && [ "$repository_root" = "$project_root" ]; then
+    git diff --check || fail "공백 또는 패치 형식 오류가 있습니다."
+fi
 
-echo "검증 완료: visionOS 27 설정, Magic Keyboard 코드, Reference Object 학습 문서, $code_count개 STEP 강조 자료가 일치합니다."
+echo "검증 완료: visionOS 27 설정, Magic Keyboard 코드, Reference Object 학습 문서, ${code_count}개 STEP 강조 자료가 일치합니다."

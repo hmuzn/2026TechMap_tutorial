@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="340" viewBox="0 0 650 340" role="img" aria-labelledby="title description">
+  <title id="title">실물 키보드에서 가상 타격면까지</title>
+  <desc id="description">Reference Object는 찾을 실물을 지정하고 ObjectAnchor는 위치와 방향을 내보낸다. RealityKit Entity는 그 자세에 초록색 타격면을 붙인다.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #183047; }
+      .name { font-size: 24px; font-weight: 700; }
+      .role { font-size: 19px; fill: #39546b; }
+      .icon { fill: none; stroke: #315673; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow { fill: none; stroke: #527389; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="650" height="340" rx="20" fill="#f4f8fb"/>
+  <rect x="28" y="21" width="594" height="78" rx="14" fill="#fff" stroke="#c2d5e4"/>
+  <rect x="28" y="131" width="594" height="78" rx="14" fill="#fff" stroke="#c2d5e4"/>
+  <rect x="28" y="241" width="594" height="78" rx="14" fill="#e6f4ec" stroke="#a2cbb7"/>
+  <path class="arrow" d="M325 104v21m-6-6 6 6 6-6M325 214v21m-6-6 6 6 6-6"/>
+  <path class="icon" d="M54 40h22l9 9v30H54zM76 40v10h9m-23 9h14m-14 8h14"/>
+  <path class="icon" d="M57 188v-34m0 34h36m-36 0 19-18m-23-11 4-5 4 5m28 25 4 4-4 4m-17-23 4 1-1 4"/>
+  <path class="icon" d="M49 290l31-12 16 10-31 12z"/>
+  <path d="M49 279l31-12 16 10-31 12z" fill="#6cb994" stroke="#1d6950" stroke-width="2"/>
+  <text class="name" x="110" y="54">Reference Object</text>
+  <text class="role" x="110" y="80">ARKit이 어떤 실물을 찾을지 알려줍니다.</text>
+  <text class="name" x="110" y="164">ObjectAnchor</text>
+  <text class="role" x="110" y="190">찾은 키보드의 위치와 방향을 전달합니다.</text>
+  <text class="name" x="110" y="274">RealityKit Entity</text>
+  <text class="role" x="110" y="300">전달받은 자세에 초록색 타격면을 붙입니다.</text>
+</svg>

@@ -1,13 +1,15 @@
 @Tutorial(time: 20) {
     @Intro(title: "검지로 타격하고 키보드에서 소리 내기") {
-        키보드 위에 초록색 면이 보이는 상태에서 시작합니다. 컴퓨터가 검지의 움직임을 어떻게 타격으로 판정하고, 소리를 키보드 위치에서 재생하는지 살펴봅니다. 아직 키보드를 인식하지 못했다면 <doc:01-Prepare>에서 샘플을 준비하세요.
+        검지의 움직임을 타격으로 판정하고 키보드 위치에서 소리를 재생하는 방법을 살펴봅니다. 기기가 없다면 도식과 좌표 예시로 판정 과정을 따라가세요. Vision Pro에서 실습할 때는 <doc:01-Prepare>에서 샘플을 준비하고 초록색 면을 띄웁니다.
     }
 
     @Section(title: "키보드 기준으로 검지의 움직임 읽기") {
         @ContentAndMedia {
             키보드를 비스듬히 놓아도 초록색 면을 기준으로 타격해야 합니다. 그래서 검지의 위치를 장면 기준 좌표에서 **키보드 기준 좌표(로컬 좌표)**로 바꿉니다. 이 좌표에서 Y는 높이이고 X와 Z는 타격면 위의 두 방향입니다.
 
-            @Image(source: "keyboard-hit-test.svg", alt: "옆에서 보면 이전 검지 위치와 현재 위치를 이은 선이 타격면을 아래로 통과한다. 위에서 보면 교차점이 키보드 XZ 범위 안에 있을 때만 타격으로 판정한다.")
+            예를 들어 타격면 높이가 2cm이고 검지가 면 안쪽에서 0.03초 사이에 4cm에서 1cm로 내려가면 타격 조건을 충족합니다. 같은 두 위치를 역순으로 지나가면 타격으로 처리되지 않습니다.
+
+            @Image(source: "keyboard-hit-test.svg", alt: "옆면은 검지가 타격면을 아래로 통과하는 방향을 보여 주고, 윗면은 교차점이 키보드 XZ 범위 안인지 확인하는 방법을 보여 준다.")
         }
 
         @Steps {
@@ -36,7 +38,7 @@
 
         @Steps {
             @Step {
-                `TrackedDrum.swift`에서 `SpatialAudioComponent`를 붙인 Entity가 `playAudio`를 호출하는 줄을 찾습니다. 공식 Magic Keyboard에 대응하는 음원은 프로젝트의 `wood-block.wav`입니다.
+                `TrackedDrum.swift`에서 `SpatialAudioComponent`를 붙인 Entity가 `playAudio`를 호출하는 줄을 찾습니다. 공식 Magic Keyboard의 음원은 프로젝트에 포함된 `wood-block.wav`입니다. 바로 아래에서는 초록색 면을 잠깐 밝게 바꿉니다.
 
                 @Code(name: "TrackedDrum.swift", file: "H-T03-06-SpatialAudio-final.swift", previousFile: "H-T03-06-SpatialAudio-before.swift")
             }
@@ -59,7 +61,7 @@
 
         @Steps {
             @Step {
-                `TrackedDrum.swift`에서 `strikePlaneOffset` 값을 `0.012`에서 `0.040`으로 바꾸고 Xcode에서 다시 실행합니다. 초록색 면의 높이가 키보드 위 1.2cm에서 4cm로 바뀌고, 검지가 새 높이를 아래로 통과할 때 소리가 나는지 확인합니다. 실습을 마치면 값을 `0.012`로 돌려놓습니다.
+                **Stop Drumming**으로 공간을 닫고, 앱 창에서 **연주 감도 설정 → 타격면 높이**를 기본 12mm에서 약 25mm로 올립니다. 다시 **Start Drumming**을 누르고 초록색 면과 타격이 판정되는 높이가 함께 올라가는지 살펴보세요. 실습을 마치면 공간을 닫고 원래 값으로 돌려놓습니다.
             }
         }
     }

@@ -1,8 +1,8 @@
 @Tutorial(time: 25) {
     @Intro(title: "선택 실습: 내 물체의 Reference Object 만들기") {
-        내 키보드가 Apple 샘플과 맞지 않거나 다른 물체를 추적하고 싶을 때 진행합니다. 처음이라면 <doc:01-Prepare>에서 Apple 공식 Magic Keyboard 파일로 앱부터 실행해 보세요.
+        내 키보드가 Apple 샘플과 맞지 않거나 다른 물체를 추적하고 싶을 때 진행합니다. 처음이라면 <doc:01-Prepare>에서 Apple 공식 Magic Keyboard 파일로 기본 프로젝트를 준비하세요.
 
-        이 실습에는 형태가 고정된 실물과 그 물체의 USDZ, Apple Vision Pro가 필요합니다. 학습은 M2 이상 Mac에서 macOS 27과 Xcode 27을 기준으로 진행합니다. 예상 시간은 USDZ 제작과 모델 학습 대기를 제외한 실습 시간입니다. [Apple의 Object Tracking 학습 안내](https://developer.apple.com/documentation/visionos/implementing-object-tracking-in-your-app)
+        학습에는 형태가 고정된 실물의 USDZ와 M2 이상 Mac이 필요합니다. macOS 27과 Xcode 27을 기준으로 진행합니다. Vision Pro는 내보낸 파일의 실물 인식을 확인할 때 필요합니다. 예상 시간에는 USDZ 제작과 학습 대기 시간이 포함되지 않습니다. [Apple의 Object Tracking 학습 안내](https://developer.apple.com/documentation/visionos/implementing-object-tracking-in-your-app)
     }
 
     @Section(title: "실물과 맞는 모델을 학습하기") {
@@ -20,14 +20,19 @@
                 @Image(source: "create-ml-object-tracking-template.png", alt: "Create ML 6.2에서 Spatial 분류와 Object Tracking 템플릿을 선택한 실제 화면")
             }
             @Step {
-                **테이블 위 물체에 맞춰 학습하세요.** USDZ를 빈 3D 미리보기에 끌어다 놓고 오른쪽 아래의 표시 치수를 실물과 비교합니다. 테이블 위에 같은 방향으로 놓고 밑면을 볼 일이 없다면 **Viewing Angles > Upright**, **Training Mode > Standard**로 시작합니다. **Train**을 누르고 완료되면 **Output** 탭에서 `MyObject.referenceobject`처럼 구분할 수 있는 이름으로 저장하세요.
+                **학습 설정을 고르세요.** USDZ를 3D 미리보기에 놓고 **Object dimensions**의 치수를 실물과 비교합니다. 테이블 위에 세워 사용하는 물체라면 밑면을 제외하는 **Viewing angles → Upright**부터 시도합니다. Xcode 27의 **Training Mode**는 **Standard**로 시작하세요. 그림은 예시 모델을 불러온 Create ML 6.2 화면입니다.
+
+                @Image(source: "create-ml-object-tracking-settings.png", alt: "Create ML 6.2에서 예시 USDZ를 불러온 실제 화면. 오른쪽 Object dimensions에 모델 치수가 표시되고 하단 Viewing angles에서 Upright가 선택되어 있다.")
+            }
+            @Step {
+                **학습 결과를 내보내세요.** 도구 막대의 **Train**을 누르고 **Training** 탭에서 진행률을 확인합니다. 학습이 끝나면 **Output** 탭으로 이동해 `MyObject.referenceobject`처럼 구분할 수 있는 이름으로 저장합니다. 내보낼 때 선택하는 파일은 학습에 넣은 USDZ와 별개입니다.
             }
         }
     }
 
     @Section(title: "앱에 넣고 내 물체를 확인하기") {
         @ContentAndMedia {
-            파일을 앱에 넣을 수 있는지는 Xcode에서 확인하고, 실물이 인식되어 면이 제자리에 붙는지는 Vision Pro에서 확인합니다.
+            파일을 앱에 넣을 수 있는지는 Xcode에서 확인하고, 실물이 인식되어 면이 제자리에 붙는지는 Vision Pro에서 확인합니다. 제공된 Xcode 프로젝트로 빌드할 때는 원래 등록된 Apple 샘플 파일도 <doc:01-Prepare>에 나온 위치에 둡니다.
         }
 
         @Steps {

@@ -84,7 +84,7 @@ final class TrackedDrum {
         let normalizedIntensity = min(max(intensity, 0), 1)
         entity.spatialAudio?.gain = -18 + 18 * Double(normalizedIntensity)
 
-        feedback.components.set(OpacityComponent(opacity: Self.hitOpacity))
+
         feedbackTask?.cancel()
         feedbackTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(90))

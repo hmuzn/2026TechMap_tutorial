@@ -99,14 +99,14 @@ HIGHLIGHTS = {
     "H-T03-04-HitPlane-before.swift": Highlight(
         "HitDetector.swift",
         (
-            Span("        let downwardDistance = previous.y - current.y", "        guard downwardSpeed >= tuning.minimumStrikeSpeed else { return nil }"),
+            Span("        guard elapsedSeconds > 0,", "        guard downwardSpeed >= tuning.minimumStrikeSpeed else { return nil }"),
         ),
     ),
     "H-T03-06-SpatialAudio-before.swift": Highlight(
         "TrackedDrum.swift",
         (
             Span("        entity.spatialAudio = SpatialAudioComponent(gain: -6)", "        audio = try await AudioFileResource(named: selectedProfile.audioResource)"),
-            Span("        entity.playAudio(audio)"),
+            Span("        entity.playAudio(audio)", "        feedback.components.set(OpacityComponent(opacity: Self.hitOpacity))"),
         ),
     ),
 }
