@@ -52,7 +52,7 @@
 
     @Section(title: "고개를 움직이고 가려서 확인하기") {
         @ContentAndMedia {
-            이 앱은 `originFromAnchorTransform`으로 **화면 표시용 자세(rendered pose)**를 사용합니다. 덕분에 착용자가 고개를 움직일 때 가상 면이 실물과 시각적으로 붙어 보이도록 배치됩니다. 타격 판정도 같은 Entity를 기준으로 계산해 화면의 면과 맞춥니다. 실제 거리를 재는 기능에는 표시 보정이 없는 **측정용 자세(metric pose)**를 사용합니다.
+            이 앱은 `originFromAnchorTransform`으로 **화면 표시용 자세**(rendered pose)를 사용합니다. 덕분에 착용자가 고개를 움직일 때 가상 면이 실물과 시각적으로 붙어 보이도록 배치됩니다. 타격 판정도 같은 Entity를 기준으로 계산해 화면의 면과 맞춥니다. 실제 거리를 재는 기능에는 표시 보정이 없는 **측정용 자세**(metric pose)를 사용합니다.
         }
 
         @Steps {

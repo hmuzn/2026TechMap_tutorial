@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep Swift-DocC tutorial STEP focus synchronized with page scrolling."""
+"""Keep Swift-DocC tutorial STEP focus and narrow code previews in sync."""
 
 from __future__ import annotations
 
@@ -10,9 +10,64 @@ from pathlib import Path
 
 PATCH_MARKER = "__doccStepSyncV1"
 LEGACY_PATCH_MARKER = "__doccStepSync"
-PATCH_VERSION = "20260901-1"
+PATCH_VERSION = "20261202-1"
 SECTION_START = 'name:"SectionSteps"'
 SECTION_END = '},props:{content:'
+MOBILE_LISTING_MARKER = "docc-mobile-code-preview-header"
+MOBILE_LISTING_RENDER_PATTERN = re.compile(
+    r'return t\("div",\{staticClass:"code-listing-preview".*?'
+    r'(?=\},[\w$]+=\[\],[\w$]+=\{name:"MobileCodeListing")',
+    re.DOTALL,
+)
+MOBILE_LISTING_COMPUTED_PATTERN = re.compile(
+    r'(name:"MobileCodeListing"[^\n]*?,computed:)'
+    r'\{highlightedLineNumbers\(\)\{[^\n]*?previewedLines\(\)\{'
+    r'return this\.content\.slice\(this\.displayedRange\.start-1,'
+    r'this\.displayedRange\.end-1\)\}\}',
+)
+# Keep the native CodeListing renderer and let the existing event open its full-code modal.
+MOBILE_LISTING_RENDER = r'''const blocks = [t("div", {
+    staticClass: "docc-mobile-code-preview-header",
+    style: {display: "flex", flexWrap: "wrap", alignItems: "center",
+        justifyContent: "space-between", gap: "8px", padding: "0 20px 8px",
+        color: "var(--text, var(--color-code-plain))"}
+}, [
+    t("span", {style: {fontFamily: "var(--typography-html-font-mono, monospace)"}}, [e._v(e.fileName)]),
+    t("button", {
+        attrs: {type: "button", "aria-label": `${e.fileName} 전체 코드 보기`},
+        style: {background: "transparent", color: "inherit", border: "1px solid currentColor",
+            borderRadius: "4px", padding: "4px 8px", cursor: "pointer"},
+        on: {click: () => e.$emit("file-name-click")}
+    }, [e._v("전체 코드 보기")])
+])];
+for (const range of e.previewRanges) {
+    if (range.skippedLines > 0) {
+        blocks.push(t("div", {
+            key: `gap-${range.start}`,
+            style: {padding: "4px 20px", color: "var(--text, var(--color-code-plain))"}
+        }, [e._v(`… ${range.skippedLines}줄 생략 …`)]));
+    }
+    blocks.push(t("CodeListing", {key: `code-${range.start}`, attrs: {
+        syntax: e.syntax, fileType: e.fileType, content: e.content.slice(range.start - 1, range.end),
+        startLineNumber: range.start, highlights: e.highlights, showLineNumbers: ""
+    }}));
+}
+return t("div", {staticClass: "code-listing-preview", attrs: {"data-syntax": e.syntax}}, blocks, 1)'''
+MOBILE_LISTING_COMPUTED = r'''{previewRanges() {
+    const ranges = [];
+    const highlightedLines = this.highlights.map(({line}) => line).sort((a, b) => a - b);
+    for (const line of highlightedLines) {
+        const start = Math.max(1, line - 2);
+        const end = Math.min(this.content.length, line + 2);
+        const previous = ranges[ranges.length - 1];
+        if (previous && start <= previous.end + 1) {
+            previous.end = end;
+        } else {
+            ranges.push({start, end, skippedLines: previous ? start - previous.end - 1 : 0});
+        }
+    }
+    return ranges.length ? ranges : [{start: 1, end: this.content.length, skippedLines: 0}];
+}}'''
 INDEX_SCRIPT_PATTERN = re.compile(
     r'(<script\b[^>]*\bsrc="[^"]*/js/index\.[^"]+?\.js)'
     r'(?:\?docc-step-sync=[^"]+)?("></script>)'
@@ -114,13 +169,31 @@ def patched_section(section: str, path: Path) -> str:
     return section
 
 
+def patched_mobile_listing(document: str, path: Path) -> str:
+    if MOBILE_LISTING_MARKER in document:
+        return document
+
+    document, render_count = MOBILE_LISTING_RENDER_PATTERN.subn(
+        lambda _: MOBILE_LISTING_RENDER, document
+    )
+    document, computed_count = MOBILE_LISTING_COMPUTED_PATTERN.subn(
+        lambda match: match[1] + MOBILE_LISTING_COMPUTED, document
+    )
+    if render_count != 1 or computed_count != 1:
+        raise SystemExit(
+            f"모바일 코드 미리보기 패치 대상이 하나여야 합니다: {path} "
+            f"(render {render_count}개, computed {computed_count}개)"
+        )
+    return document
+
+
 def topic_update(path: Path) -> tuple[Path, str, str]:
     original = path.read_text(encoding="utf-8")
     start, end = section_bounds(original, path)
     section = original[start:end]
     updated_section = patched_section(section, path)
     updated = original[:start] + updated_section + original[end:]
-    return path, original, updated
+    return path, original, patched_mobile_listing(updated, path)
 
 
 def runtime_path(archive: Path, topic: Path) -> Path:
@@ -205,6 +278,11 @@ def check(archive: Path) -> None:
             raise SystemExit(f"DocC STEP 동기화 패치가 없습니다: {topic} ({value})")
     if ".333*window.innerHeight" in section or "this.onFocus(s)" in section:
         raise SystemExit(f"구버전 DocC STEP 선택 로직이 남아 있습니다: {topic}")
+    if (
+        document.count(MOBILE_LISTING_RENDER) != 1
+        or document.count(MOBILE_LISTING_COMPUTED) != 1
+    ):
+        raise SystemExit(f"DocC 모바일 코드 미리보기 패치가 없습니다: {topic}")
 
     runtime = runtime_path(archive, topic)
     runtime_document = runtime.read_text(encoding="utf-8")

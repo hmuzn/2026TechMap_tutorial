@@ -20,9 +20,9 @@
                 @Image(source: "create-ml-object-tracking-template.png", alt: "Create ML 6.2에서 Spatial 분류와 Object Tracking 템플릿을 선택한 실제 화면")
             }
             @Step {
-                **학습 설정을 고르세요.** USDZ를 3D 미리보기에 놓고 **Object dimensions**의 치수를 실물과 비교합니다. 테이블 위에 세워 사용하는 물체라면 밑면을 제외하는 **Viewing angles → Upright**부터 시도합니다.
+                **학습 설정을 고르세요.** USDZ를 3D 미리보기에 놓고 **Object dimensions**의 치수를 실물과 비교합니다. 치수가 다르면 Reality Composer Pro에서 모델의 크기를 맞춘 뒤 수정한 USDZ를 Create ML에 다시 가져오세요. [Apple의 모델 크기 확인 안내](https://developer.apple.com/documentation/visionos/implementing-object-tracking-in-your-app#Train-a-machine-learning-model-with-the-3D-model-asset-in-Create-ML)
 
-                Xcode 27에서는 **Viewing angles** 바로 아래 **Training Mode**에서 **Standard**를 선택하세요. [Apple의 Xcode 27 시연(4:10)](https://developer.apple.com/videos/play/wwdc2026/283/?time=250)
+                테이블 위에 세워 사용하는 물체라면 밑면을 제외하는 **Viewing angles → Upright**부터 시도합니다. Xcode 27에서는 **Viewing angles** 바로 아래 **Training Mode**에서 **Standard**를 선택하세요. [Apple의 Xcode 27 시연(4:10)](https://developer.apple.com/videos/play/wwdc2026/283/?time=250)
 
                 @Image(source: "create-ml-object-tracking-settings.png", alt: "Create ML 6.2에서 예시 USDZ를 불러온 실제 화면. 오른쪽 Object dimensions에 모델 치수가 표시되고 하단 Viewing angles에서 Upright가 선택되어 있다.")
             }
