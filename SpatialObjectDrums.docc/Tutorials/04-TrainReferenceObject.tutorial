@@ -20,12 +20,16 @@
                 @Image(source: "create-ml-object-tracking-template.png", alt: "Create ML 6.2에서 Spatial 분류와 Object Tracking 템플릿을 선택한 실제 화면")
             }
             @Step {
-                **학습 설정을 고르세요.** USDZ를 3D 미리보기에 놓고 **Object dimensions**의 치수를 실물과 비교합니다. 테이블 위에 세워 사용하는 물체라면 밑면을 제외하는 **Viewing angles → Upright**부터 시도합니다. Xcode 27의 **Training Mode**는 **Standard**로 시작하세요. 그림은 예시 모델을 불러온 Create ML 6.2 화면입니다.
+                **학습 설정을 고르세요.** USDZ를 3D 미리보기에 놓고 **Object dimensions**의 치수를 실물과 비교합니다. 테이블 위에 세워 사용하는 물체라면 밑면을 제외하는 **Viewing angles → Upright**부터 시도합니다.
+
+                Xcode 27의 **Training Mode**는 **Standard**로 시작하세요. 아래 Create ML 6.2 캡처에서 **Viewing angles**의 위치를 먼저 찾고, **Training Mode**는 [Apple의 Xcode 27 시연(4:10)](https://developer.apple.com/videos/play/wwdc2026/283/?time=250)에서 확인할 수 있습니다.
 
                 @Image(source: "create-ml-object-tracking-settings.png", alt: "Create ML 6.2에서 예시 USDZ를 불러온 실제 화면. 오른쪽 Object dimensions에 모델 치수가 표시되고 하단 Viewing angles에서 Upright가 선택되어 있다.")
             }
             @Step {
-                **학습 결과를 내보내세요.** 도구 막대의 **Train**을 누르고 **Training** 탭에서 진행률을 확인합니다. 학습이 끝나면 **Output** 탭으로 이동해 `MyObject.referenceobject`처럼 구분할 수 있는 이름으로 저장합니다. 내보낼 때 선택하는 파일은 학습에 넣은 USDZ와 별개입니다.
+                **학습 결과를 내보내세요.** 도구 막대의 **Train**을 누르면 **Training** 탭에 진행률이 표시됩니다. Mac 사양에 따라 학습에 몇 시간이 걸릴 수 있습니다.
+
+                학습이 끝나면 **Output** 탭에서 결과를 `MyObject.referenceobject`처럼 구분할 수 있는 이름으로 저장합니다. 다음 단계에서 Xcode에 추가할 파일이 이 `.referenceobject`입니다. [Apple의 Output 탭 시연(9:04)](https://developer.apple.com/videos/play/wwdc2024/10101/?time=544)
             }
         }
     }
