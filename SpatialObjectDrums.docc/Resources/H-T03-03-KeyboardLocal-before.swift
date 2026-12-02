@@ -59,12 +59,12 @@ final class TrackedDrum {
         feedback.isEnabled = tuning.showsStrikeSurface
     }
 
-
-
-
-
-
-
+    func hitIntensity(
+        from previousWorld: SIMD3<Float>,
+        to currentWorld: SIMD3<Float>,
+        elapsed: Duration,
+        tuning: DrumTuning
+    ) -> Float? {
 
 
 

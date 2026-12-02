@@ -16,17 +16,9 @@ TUTORIALS = ROOT / "SpatialObjectDrums.docc" / "Tutorials"
 
 
 RESOURCE_SOURCES = {
-    "Makefile": ROOT / "Makefile",
-    "project.yml": ROOT / "project.yml",
-    "install_magic_keyboard_referenceobject.sh": ROOT / "Scripts" / "install_magic_keyboard_referenceobject.sh",
-    "train_reference_object.sh": ROOT / "Scripts" / "train_reference_object.sh",
-    "Info.plist": ROOT / "SpatialObjectDrums" / "Info.plist",
-    "SpatialObjectDrumsApp.swift": ROOT / "SpatialObjectDrums" / "SpatialObjectDrumsApp.swift",
-    "ContentView.swift": ROOT / "SpatialObjectDrums" / "ContentView.swift",
     "DrumAppModel.swift": ROOT / "SpatialObjectDrums" / "DrumAppModel.swift",
-    "DrumProfile.swift": ROOT / "SpatialObjectDrums" / "DrumProfile.swift",
-    "DrumRealityView.swift": ROOT / "SpatialObjectDrums" / "DrumRealityView.swift",
     "TrackedDrum.swift": ROOT / "SpatialObjectDrums" / "TrackedDrum.swift",
+    "HitDetector.swift": ROOT / "SpatialObjectDrums" / "HitDetector.swift",
 }
 
 
@@ -55,110 +47,17 @@ class CodeReference:
 
 
 HIGHLIGHTS = {
-    # Tutorial 01 — environment, assets, and project structure.
-    "H-T01-01-Makefile-before": Highlight(
-        "Makefile",
-        (
-            Span("project:", "\t./Scripts/generate_project.sh"),
-            Span("preview-docc:", "\t./Scripts/preview_docc.sh"),
-            Span("validate:", "\t./Scripts/validate.sh"),
-        ),
-    ),
-    "H-T01-02-project-before.yml": Highlight(
-        "project.yml",
-        (
-            Span("  deploymentTarget:", "targets:", include_end=False),
-            Span("targets:", "    info:", include_end=False),
-            Span("        REFERENCEOBJECT_STRIP_USDZ: YES"),
-        ),
-    ),
-    "H-T01-03-install-magic-keyboard-before.sh": Highlight(
-        "install_magic_keyboard_referenceobject.sh",
-        (
-            Span(
-                "# This is the current Xcode 27 / visionOS 27 sample linked from Apple's",
-                'archive_member="Reference Objects/Apple_Magic_Keyboard.referenceobject"',
-            ),
-            Span(
-                "temporary_directory=$(mktemp -d /private/tmp/SpatialObjectDrums-MagicKeyboard.XXXXXX)",
-                'mkdir -p "$extracted_directory" "$compiled_directory"',
-            ),
-            Span(
-                'echo "Apple 공식 Xcode 27 / visionOS 27 Object Tracking 샘플을 다운로드합니다."',
-                "fi",
-            ),
-            Span(
-                'unzip -j -q "$archive" "$archive_member" -d "$extracted_directory"',
-                "}",
-            ),
-        ),
-    ),
-    "H-T01-04-train-reference-object-before.sh": Highlight(
-        "train_reference_object.sh",
-        (
-            Span("usage() {", "}"),
-            Span('source_model=""', "force=0"),
-            Span(
-                'echo "Create ML Object Tracking 학습을 시작합니다."',
-                'DEVELOPER_DIR="$developer_directory" /usr/bin/xcrun createml objecttracker "$@"',
-            ),
-            Span(
-                '[ -s "$trained" ] || {',
-                'echo "학습 및 호환성 검사 완료: $output"',
-            ),
-        ),
-    ),
-    "H-T01-05-Info-before.plist": Highlight(
-        "Info.plist",
-        (
-            Span(
-                "\t<key>NSHandsTrackingUsageDescription</key>",
-                "\t<string>Apple Magic Keyboard의 위치와 자세를 추적해 가상 타격 영역을 표시합니다.</string>",
-            ),
-        ),
-    ),
-    "H-T01-06-SpatialObjectDrumsApp-before.swift": Highlight(
-        "SpatialObjectDrumsApp.swift",
-        (
-            Span("    @State private var model = DrumAppModel()"),
-            Span(
-                "    var body: some Scene {",
-                "        .immersionStyle(selection: .constant(.mixed), in: .mixed)",
-            ),
-        ),
-    ),
-    "H-T01-07-ContentView-before.swift": Highlight(
-        "ContentView.swift",
-        (
-            Span(
-                "    @Environment(DrumAppModel.self) private var model",
-                "    var body: some View {",
-                include_end=False,
-            ),
-            Span(
-                "                Button(buttonTitle) {",
-                "            .padding(40)",
-                include_end=False,
-            ),
-            Span(
-                "    private var buttonTitle: String {",
-                "        return model.isImmersiveSpaceOpen ? \"Stop Drumming\" : \"Start Drumming\"",
-            )
-        ),
-    ),
-
     # Tutorial 02 — reference object and ObjectAnchor lifecycle.
     "H-T02-S01-P01-DrumAppModel-before.swift": Highlight(
         "DrumAppModel.swift",
         (Span("    private func loadReferenceObjects() async throws -> [ReferenceObject] {", "    private func consumeObjectUpdates(", include_end=False),),
     ),
-    "H-T02-S01-P02-DrumAppModel-before.swift": Highlight(
-        "DrumAppModel.swift",
-        (Span("    func prepareForImmersiveSpace() async -> Bool {", "    func start(in root: Entity) async {", include_end=False),),
-    ),
     "H-T02-S01-P03-DrumAppModel-before.swift": Highlight(
         "DrumAppModel.swift",
-        (Span("    func start(in root: Entity) async {", "    func stop() {", include_end=False),),
+        (
+            Span("            let session = ARKitSession()", "            let objectProvider = ObjectTrackingProvider(referenceObjects: references)"),
+            Span("            try await session.run([objectProvider, handTracking])"),
+        ),
     ),
     "H-T02-S02-P01-DrumAppModel-before.swift": Highlight(
         "DrumAppModel.swift",
@@ -182,91 +81,32 @@ HIGHLIGHTS = {
             Span("        entity.addChild(feedback)", "        entity.transform = Transform(matrix: anchor.originFromAnchorTransform)"),
         ),
     ),
-    "H-T02-S03-P02-DrumProfile-before.swift": Highlight(
-        "DrumProfile.swift",
-        (
-            Span(
-                "    static func forReferenceObject(named name: String) -> DrumProfile {",
-                "            .lowercased()",
-            ),
-            Span(
-                '        if normalizedName.contains("magickeyboard") {',
-                "        }",
-            ),
-        ),
-    ),
 
-    # Tutorial 03 — hand motion, hit testing, audio, and lifecycle.
+    # Tutorial 03 — hand motion, hit testing, and spatial audio.
     "H-T03-01-IndexTip-before.swift": Highlight(
         "DrumAppModel.swift",
-        (Span("            let joint = skeleton.joint(.indexFingerTip)", "            defer { previousTips[hand.chirality] = current }", include_end=False),),
-    ),
-    "H-T03-02-ChiralityHistory-before.swift": Highlight(
-        "DrumAppModel.swift",
         (
-            Span("    @ObservationIgnored private var previousTips: [HandAnchor.Chirality: TipSample] = [:]"),
-            Span("            guard hand.isTracked,", "            }"),
-            Span("            guard joint.isTracked else {", "            }"),
-            Span("            defer { previousTips[hand.chirality] = current }"),
-            Span("            guard let previous = previousTips[hand.chirality] else { continue }"),
+            Span(
+                "            let hand = update.anchor",
+                "            guard let previous = previousTips[hand.chirality] else { continue }",
+            ),
         ),
     ),
     "H-T03-03-KeyboardLocal-before.swift": Highlight(
         "TrackedDrum.swift",
-        (Span("    func hitIntensity(", "        let components = elapsed.components", include_end=False),),
+        (Span("        let inverse = entity.transformMatrix(relativeTo: nil).inverse", "        let components = elapsed.components", include_end=False),),
     ),
     "H-T03-04-HitPlane-before.swift": Highlight(
-        "TrackedDrum.swift",
+        "HitDetector.swift",
         (
-            Span("    private let hitPlaneY: Float"),
-            Span("    private let hitDetector: HitDetector"),
-            Span("        hitPlaneY = anchor.boundingBox.max.y + tuning.strikePlaneOffset"),
-            Span("        feedback.position = [center.x, hitPlaneY, center.z]"),
-            Span("        return hitDetector.intensity(", "        )"),
-        ),
-    ),
-    "H-T03-05-Cooldown-before.swift": Highlight(
-        "DrumAppModel.swift",
-        (
-            Span("    @ObservationIgnored private var lastHitAt: [UUID: [HandAnchor.Chirality: ContinuousClock.Instant]] = [:]"),
-            Span("                    let now = ContinuousClock.now", "                    lastHitAt[drum.id, default: [:]][hand.chirality] = now")
+            Span("        let downwardDistance = previous.y - current.y", "        guard downwardSpeed >= tuning.minimumStrikeSpeed else { return nil }"),
         ),
     ),
     "H-T03-06-SpatialAudio-before.swift": Highlight(
         "TrackedDrum.swift",
         (
-            Span("    private let audio: AudioFileResource"),
             Span("        entity.spatialAudio = SpatialAudioComponent(gain: -6)", "        audio = try await AudioFileResource(named: selectedProfile.audioResource)"),
-            Span("        let normalizedIntensity = min(max(intensity, 0), 1)", "        entity.playAudio(audio)"),
-        ),
-    ),
-    "H-T03-07-OpacityFeedback-before.swift": Highlight(
-        "TrackedDrum.swift",
-        (
-            Span("    private static let restingOpacity: Float = 0.42", "    private static let hitOpacity: Float = 0.9"),
-            Span("            materials: [SimpleMaterial(color: .systemGreen, isMetallic: false)]"),
-            Span("        feedback.components.set(OpacityComponent(opacity: Self.restingOpacity))"),
-            Span("        feedback.components.set(OpacityComponent(opacity: Self.hitOpacity))", "        }")
-        ),
-    ),
-    "H-T03-08-RealityLifecycle-before.swift": Highlight(
-        "DrumRealityView.swift",
-        (
-            Span("    @State private var root = Entity()"),
-            Span("        RealityView { content in", "        .task { await model.start(in: root) }"),
-            Span("        .onDisappear { model.stop() }"),
-        ),
-    ),
-    "H-T03-09-FailureHandling-before.swift": Highlight(
-        "DrumAppModel.swift",
-        (
-            Span("    var errorMessage: String?"),
-            Span("        } catch is CancellationError {", "        }", start_occurrence=1),
-            Span("        } catch is CancellationError {", "        }", start_occurrence=2),
-            Span("    private func clearTrackingContent() {", "    private func resetTrackingSession() {", include_end=False),
-            Span("                } catch {", "                }"),
-            Span("    private func consumeSessionEvents(from session: ARKitSession, runID: UUID) async {", "    private func consumeHandUpdates(from provider: HandTrackingProvider, runID: UUID) async {", include_end=False),
-            Span("enum DrumError: LocalizedError {", through_end=True),
+            Span("        entity.playAudio(audio)"),
         ),
     ),
 }

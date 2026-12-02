@@ -65,71 +65,71 @@ final class DrumAppModel {
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    func start(in root: Entity) async {
+        guard !isRunning else { return }
+        let runID = UUID()
+        activeRunID = runID
+        isRunning = true
+        errorMessage = nil
+        status = "추적 기능을 준비하는 중…"
+
+        defer {
+            if activeRunID == runID {
+                activeRunID = nil
+                isRunning = false
+            }
+        }
+
+        do {
+            guard HandTrackingProvider.isSupported, ObjectTrackingProvider.isSupported else {
+                throw DrumError.unsupportedDevice
+            }
+            let references: [ReferenceObject]
+            if let preparedReferenceObjects {
+                references = preparedReferenceObjects
+            } else {
+                references = try await loadReferenceObjects()
+            }
+            guard !references.isEmpty else { throw DrumError.missingReferenceObjects }
+            preparedReferenceObjects = references
+            try Task.checkCancellation()
+            guard activeRunID == runID else { return }
+
+            // Creating ARKitSession starts a connection to visionOS system
+            // services. Defer it until a usable reference object exists so the
+            // app's window can still launch while training assets are pending.
+
+
+
+            self.session = session
+            self.handTracking = handTracking
+            objectTracking = objectProvider
+
+            status = "참조 물체를 찾는 중…"
+
+            async let objects: Void = consumeObjectUpdates(from: objectProvider, root: root, runID: runID)
+            async let hands: Void = consumeHandUpdates(from: handTracking, runID: runID)
+            async let events: Void = consumeSessionEvents(from: session, runID: runID)
+            _ = await (objects, hands, events)
+            if activeRunID == runID, self.session === session {
+                resetTrackingSession()
+                clearTrackingContent()
+                status = "추적 데이터가 종료되었습니다."
+                errorMessage = "ARKit 데이터 스트림이 예기치 않게 종료되었습니다. 공간을 닫고 재시도하세요."
+            }
+        } catch is CancellationError {
+            guard activeRunID == runID else { return }
+            resetTrackingSession()
+            clearTrackingContent()
+            status = "추적이 중지되었습니다."
+        } catch {
+            guard activeRunID == runID else { return }
+            resetTrackingSession()
+            clearTrackingContent()
+            status = "추적을 시작하지 못했습니다."
+            errorMessage = error.localizedDescription
+        }
+    }
 
     func stop() {
         activeRunID = nil

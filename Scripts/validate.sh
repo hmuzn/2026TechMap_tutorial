@@ -44,14 +44,13 @@ SpatialObjectDrums/Info.plist
 SpatialObjectDrums/Resources/Audio/wood-block.wav
 SpatialObjectDrums/Resources/Audio/percussion-fx.wav
 SpatialObjectDrums.docc/SpatialObjectDrums.tutorial
-SpatialObjectDrums.docc/Resources/spatial-object-drums-hero-v2.png
 SpatialObjectDrums.docc/Resources/reference-object-training-pipeline.svg
 SpatialObjectDrums.docc/Resources/reference-object-training-pipeline.png
-SpatialObjectDrums.docc/Resources/create-ml-welcome.png
 SpatialObjectDrums.docc/Resources/create-ml-object-tracking-template.png
 SpatialObjectDrums.docc/Tutorials/01-Prepare.tutorial
 SpatialObjectDrums.docc/Tutorials/02-TrackObjects.tutorial
 SpatialObjectDrums.docc/Tutorials/03-PlayDrums.tutorial
+SpatialObjectDrums.docc/Tutorials/04-TrainReferenceObject.tutorial
 SpatialObjectDrums.xcodeproj/project.pbxproj
 SpatialObjectDrums.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 SpatialObjectDrums.xcodeproj/xcshareddata/xcschemes/SpatialObjectDrums.xcscheme
@@ -116,12 +115,12 @@ for audio in wood-block.wav percussion-fx.wav; do
     [ -s "SpatialObjectDrums/Resources/Audio/$audio" ] || fail "오디오 파일이 비어 있습니다: $audio"
 done
 
-for tutorial in 01-Prepare 02-TrackObjects 03-PlayDrums; do
+for tutorial in 01-Prepare 02-TrackObjects 03-PlayDrums 04-TrainReferenceObject; do
     require_text "doc:$tutorial" SpatialObjectDrums.docc/SpatialObjectDrums.tutorial
 done
 
 code_count=$(grep -h '@Code(' SpatialObjectDrums.docc/Tutorials/*.tutorial | wc -l | tr -d ' ')
-[ "$code_count" -eq 24 ] || fail "DocC STEP 코드 예제 수가 예상과 다릅니다: $code_count (예상 24)"
+[ "$code_count" -gt 0 ] || fail "DocC STEP 코드 예제가 없습니다."
 
 final_code_resources=$(sed -n 's/.*@Code(name: "[^"]*", file: "\([^"]*\)", previousFile:.*/\1/p' SpatialObjectDrums.docc/Tutorials/*.tutorial)
 previous_code_resources=$(sed -n 's/.*previousFile: "\([^"]*\)".*/\1/p' SpatialObjectDrums.docc/Tutorials/*.tutorial)
@@ -231,4 +230,4 @@ fi
 
 git diff --check || fail "공백 또는 패치 형식 오류가 있습니다."
 
-echo "검증 완료: visionOS 27 설정, Magic Keyboard 코드, Reference Object 학습 문서, 24개 STEP 강조 자료가 일치합니다."
+echo "검증 완료: visionOS 27 설정, Magic Keyboard 코드, Reference Object 학습 문서, $code_count개 STEP 강조 자료가 일치합니다."

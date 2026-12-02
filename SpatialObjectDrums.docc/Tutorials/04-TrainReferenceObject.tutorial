@@ -1,0 +1,42 @@
+@Tutorial(time: 25) {
+    @Intro(title: "선택 실습: 내 물체의 Reference Object 만들기") {
+        내 키보드가 Apple 샘플과 맞지 않거나 다른 물체를 추적하고 싶을 때 진행합니다. 처음이라면 <doc:01-Prepare>에서 Apple 공식 Magic Keyboard 파일로 앱부터 실행해 보세요.
+
+        이 실습에는 형태가 고정된 실물과 그 물체의 USDZ, Apple Vision Pro가 필요합니다. 학습은 M2 이상 Mac에서 macOS 27과 Xcode 27을 기준으로 진행합니다. 예상 시간은 USDZ 제작과 모델 학습 대기를 제외한 실습 시간입니다. [Apple의 Object Tracking 학습 안내](https://developer.apple.com/documentation/visionos/implementing-object-tracking-in-your-app)
+    }
+
+    @Section(title: "실물과 맞는 모델을 학습하기") {
+        @ContentAndMedia {
+            USDZ는 실물의 3D 모델입니다. Create ML에 이 모델을 넣으면 ARKit이 실물을 찾는 데 사용하는 `.referenceobject`가 나옵니다. 앱은 두 번째 파일을 불러옵니다.
+        }
+
+        @Steps {
+            @Step {
+                **USDZ와 실물을 나란히 비교하세요.** 실물의 가로·깊이·높이와 모델의 절대 치수가 같은지 확인합니다. 모델을 테이블 위에 놓인 자세로 맞추고 윗면과 앞면, 표면 무늬가 실물과 일치하는지 살핍니다. 크기가 어긋나면 앱에서 가상 면이 실물보다 앞이나 뒤에 보일 수 있습니다.
+            }
+            @Step {
+                **Object Tracking 프로젝트를 만드세요.** Xcode 메뉴 막대에서 **Xcode > Open Developer Tool > Create ML**을 선택합니다. **Create New Project…**를 누르고 **Spatial > Object Tracking**에서 **Next**를 누릅니다. 이름과 저장 위치를 지정하고 프로젝트를 만듭니다. 캡처는 Create ML 6.2의 템플릿 선택 화면입니다.
+
+                @Image(source: "create-ml-object-tracking-template.png", alt: "Create ML 6.2에서 Spatial 분류와 Object Tracking 템플릿을 선택한 실제 화면")
+            }
+            @Step {
+                **테이블 위 물체에 맞춰 학습하세요.** USDZ를 빈 3D 미리보기에 끌어다 놓고 오른쪽 아래의 표시 치수를 실물과 비교합니다. 테이블 위에 같은 방향으로 놓고 밑면을 볼 일이 없다면 **Viewing Angles > Upright**, **Training Mode > Standard**로 시작합니다. **Train**을 누르고 완료되면 **Output** 탭에서 `MyObject.referenceobject`처럼 구분할 수 있는 이름으로 저장하세요.
+            }
+        }
+    }
+
+    @Section(title: "앱에 넣고 내 물체를 확인하기") {
+        @ContentAndMedia {
+            파일을 앱에 넣을 수 있는지는 Xcode에서 확인하고, 실물이 인식되어 면이 제자리에 붙는지는 Vision Pro에서 확인합니다.
+        }
+
+        @Steps {
+            @Step {
+                **새 파일을 프로젝트에 추가하세요.** `.referenceobject`를 `SpatialObjectDrums/Resources/ReferenceObjects`에 복사하고 Xcode의 `ReferenceObjects` 그룹에 추가합니다. File Inspector에서 **SpatialObjectDrums**의 **Target Membership**을 확인한 뒤 Xcode에서 앱을 실행합니다.
+            }
+            @Step {
+                **초록색 면의 위치를 직접 확인하세요.** 학습에 사용한 실물만 테이블에 놓고 **Start Drumming**을 누릅니다. 인식되면 초록색 면이 물체 윗면 바로 위에 나타나는지 살펴보고 고개를 옆으로 움직여 보세요. 면이 앞뒤로 어긋난다면 USDZ의 절대 치수를, 기울어져 보인다면 모델의 방향을 다시 확인합니다.
+            }
+        }
+    }
+}

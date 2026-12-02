@@ -17,7 +17,7 @@ final class TrackedDrum {
     private let boundsMax: SIMD3<Float>
     private let hitPlaneY: Float
     private let hitDetector: HitDetector
-
+    private let audio: AudioFileResource
     private var feedbackTask: Task<Void, Never>?
     private(set) var isTracked = true
 
@@ -81,8 +81,8 @@ final class TrackedDrum {
     }
 
     func play(intensity: Float) {
-
-
+        let normalizedIntensity = min(max(intensity, 0), 1)
+        entity.spatialAudio?.gain = -18 + 18 * Double(normalizedIntensity)
 
         feedback.components.set(OpacityComponent(opacity: Self.hitOpacity))
         feedbackTask?.cancel()

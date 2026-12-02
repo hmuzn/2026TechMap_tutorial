@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="620" viewBox="0 0 660 620" role="img" aria-labelledby="title description">
+  <title id="title">키보드 기준 좌표에서 타격 판정하기</title>
+  <desc id="description">옆면에서 직전 검지와 현재 검지 사이의 하향 이동이 타격면을 통과한다. 윗면에서 같은 교차점은 XZ 경계 안에 있고, 다른 교차점은 경계 밖에 있다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6Z" fill="#263d59"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; fill: #172b43; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 600; }
+      .axis { fill: none; stroke: #263d59; stroke-width: 2; marker-end: url(#arrow); }
+      .guide { fill: none; stroke: #8fa3b5; stroke-width: 2; stroke-dasharray: 6 5; }
+      .point { fill: #263d59; }
+      .hit { fill: #176347; }
+      .miss { fill: #8b4030; }
+    </style>
+  </defs>
+  <rect width="660" height="620" rx="22" fill="#f7fafc"/>
+  <rect x="20" y="20" width="620" height="269" rx="14" fill="#fff" stroke="#cdd9e3"/>
+  <text class="heading" x="42" y="57">옆에서 본 높이 · XY</text>
+
+  <path class="axis" d="M78 232 V105"/>
+  <path class="axis" d="M78 232 H127"/>
+  <text class="label" x="61" y="102">Y</text>
+  <text class="label" x="130" y="239">X</text>
+
+  <path class="guide" d="M84 167 H162"/>
+  <rect x="162" y="207" width="332" height="29" rx="5" fill="#d6dfe7" stroke="#8fa3b5"/>
+  <text class="label" x="518" y="229">키보드</text>
+  <path d="M162 167 H494" stroke="#1e7756" stroke-width="5"/>
+  <text class="label hit" x="513" y="173">타격면</text>
+
+  <circle class="point" cx="266" cy="106" r="6"/>
+  <text class="label" x="240" y="94" text-anchor="end">직전 검지</text>
+  <path class="axis" d="M267 107 L346 195"/>
+  <circle class="point" cx="350" cy="200" r="6"/>
+  <text class="label" x="376" y="196">현재 검지</text>
+  <circle cx="321" cy="167" r="9" fill="#fff" stroke="#176347" stroke-width="4"/>
+  <text class="label hit" x="344" y="157">교차점</text>
+
+  <rect x="20" y="306" width="620" height="294" rx="14" fill="#fff" stroke="#cdd9e3"/>
+  <text class="heading" x="42" y="345">위에서 본 범위 · XZ</text>
+
+  <path class="axis" d="M78 391 H126"/>
+  <path class="axis" d="M78 391 V449"/>
+  <text class="label" x="130" y="397">X</text>
+  <text class="label" x="64" y="461">Z</text>
+
+  <rect x="162" y="387" width="332" height="123" rx="5" fill="#e4f2eb" stroke="#1e7756" stroke-width="3"/>
+  <text class="label hit" x="178" y="415">타격 영역</text>
+  <circle cx="321" cy="451" r="9" fill="#fff" stroke="#176347" stroke-width="4"/>
+  <text class="label hit" x="341" y="457">안쪽 · 범위 통과</text>
+  <path d="M524 444 L538 458 M538 444 L524 458" fill="none" stroke="#8b4030" stroke-width="4" stroke-linecap="round"/>
+  <path class="guide" d="M531 462 V538 H493"/>
+  <text class="label miss" x="482" y="545" text-anchor="end">바깥쪽 · 무음</text>
+</svg>

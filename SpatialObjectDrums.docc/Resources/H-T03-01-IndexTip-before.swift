@@ -260,15 +260,6 @@ final class DrumAppModel {
     private func consumeHandUpdates(from provider: HandTrackingProvider, runID: UUID) async {
         for await update in provider.anchorUpdates {
             guard activeRunID == runID, !Task.isCancelled else { break }
-            let hand = update.anchor
-            guard hand.isTracked,
-                let skeleton = hand.handSkeleton
-            else {
-                previousTips[hand.chirality] = nil
-                trackedHands.remove(hand.chirality)
-                trackedHandCount = trackedHands.count
-                continue
-            }
 
 
 
@@ -286,8 +277,17 @@ final class DrumAppModel {
 
 
 
-            defer { previousTips[hand.chirality] = current }
-            guard let previous = previousTips[hand.chirality] else { continue }
+
+
+
+
+
+
+
+
+
+
+
 
             for drum in trackedDrums.values where drum.isTracked {
                 if let intensity = drum.hitIntensity(
