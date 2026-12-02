@@ -1,8 +1,8 @@
 @Tutorial(time: 15) {
     @Intro(title: "키보드에 가상 타격면 붙이기") {
-        준비 장에서 실행한 앱을 그대로 사용합니다. 키보드를 바라보면 나타나는 초록색 면이 고개를 움직여도 키보드 위에 붙어 있는 이유를 코드에서 찾아봅니다. 강조된 코드는 실행 중인 예제에서 살펴볼 부분입니다.
+        키보드를 인식한 뒤 초록색 면이 나타나고 움직이고 사라지는 과정을 코드에서 찾아봅니다. 각 단계에서 읽어 온 값과 화면의 변화를 연결한 뒤 결과를 펼쳐 대조하세요.
 
-        Vision Pro 없이 읽는다면 강조된 줄과 도식만 따라가도 됩니다. 기기로 실습할 때 필요한 앱과 파일은 <doc:01-Prepare>에서 준비합니다.
+        브라우저에서는 강조된 코드와 아래의 가정으로 화면 상태를 예측할 수 있습니다. 기기에서 따라 할 때 필요한 앱과 파일은 <doc:01-Prepare>에서 준비합니다.
     }
 
     @Section(title: "추적할 물체를 ARKit에 알려주기") {
@@ -14,12 +14,16 @@
 
         @Steps {
             @Step {
-                `DrumAppModel.swift`의 `loadReferenceObjects()`에서 앱에 포함된 `.referenceobject`를 읽는 부분을 찾습니다. 준비 장에서 복사한 `Apple_Magic_Keyboard.referenceobject`가 여기서 추적의 입력으로 쓰입니다.
+                **준비한 파일을 어디서 읽는지 찾으세요.** `loadReferenceObjects()`에서 앱이 찾는 확장자를 확인하고, 준비 장에서 복사한 `Apple_Magic_Keyboard.referenceobject`의 확장자와 비교하세요.
+
+                **결과 확인** 코드는 앱 번들에서 `referenceobject` 확장자를 찾습니다. 복사한 파일이 번들에 들어가면 ARKit에 전달할 추적 모델로 읽힙니다.
 
                 @Code(name: "DrumAppModel.swift", file: "H-T02-S01-P01-DrumAppModel-final.swift", previousFile: "H-T02-S01-P01-DrumAppModel-before.swift")
             }
             @Step {
-                공간이 열리면 `RealityView`에서 `start(in:)`을 호출합니다. `session.run([objectProvider, handTracking])`에 키보드와 손의 추적 기능을 함께 전달하는 줄을 찾습니다. 키보드 위치는 초록색 면을 그리는 데 쓰고, 검지 위치는 다음 장에서 타격을 판정하는 데 씁니다.
+                **키보드와 손을 추적하는 시작점을 찾으세요.** 공간이 열리면 `RealityView`에서 `start(in:)`을 호출합니다. 강조 구간에서 `session.run`에 전달하는 두 값을 찾고, 어떤 값이 키보드를 찾는 데 쓰이는지 짚어 보세요.
+
+                **결과 확인** `objectProvider`에는 키보드를 찾는 Reference Object가 들어 있습니다. `handTracking`은 다음 장에서 타격에 사용할 손의 관절 위치를 제공합니다.
 
                 @Code(name: "DrumAppModel.swift", file: "H-T02-S01-P03-DrumAppModel-final.swift", previousFile: "H-T02-S01-P03-DrumAppModel-before.swift")
             }
@@ -33,17 +37,23 @@
 
         @Steps {
             @Step {
-                `.added`에서 `TrackedDrum`을 만들고 `root.addChild(drum.entity)`로 RealityView에 표시합니다. 앱은 새로 만든 드럼을 `anchor.id`와 함께 저장합니다.
+                **면을 처음 붙이는 줄을 찾으세요.** `.added`에서 새 `TrackedDrum`을 만든 다음, 어떤 값을 열쇠로 저장하는지와 어느 줄에서 화면에 추가하는지 각각 짚어 보세요.
+
+                **결과 확인** `trackedDrums[anchor.id] = drum`이 드럼을 앵커 ID로 저장하고, `root.addChild(drum.entity)`가 면을 RealityView에 추가합니다.
 
                 @Code(name: "DrumAppModel.swift", file: "H-T02-S02-P01-DrumAppModel-final.swift", previousFile: "H-T02-S02-P01-DrumAppModel-before.swift")
             }
             @Step {
-                `.updated`는 같은 ID의 드럼에 새 Anchor 정보를 전달합니다. `TrackedDrum.update(anchor:)`는 `entity.transform`을 갱신하고, `anchor.isTracked`가 꺼져 있으면 `entity.isEnabled`도 꺼서 면을 숨깁니다.
+                **같은 키보드가 움직였다고 가정하세요.** `.updated`가 같은 ID의 드럼에 새 자세를 전달합니다. `TrackedDrum.update(anchor:)`에서 화면상의 위치와 방향을 바꾸는 속성과 면이 보일지 정하는 속성을 각각 찾으세요.
+
+                **결과 확인** `entity.transform`이 새 위치와 방향을 적용합니다. `entity.isEnabled`는 `anchor.isTracked` 값을 따라, 추적을 놓치면 기존 면을 숨깁니다.
 
                 @Code(name: "TrackedDrum.swift", file: "H-T02-S02-P02-TrackedDrum-final.swift", previousFile: "H-T02-S02-P02-TrackedDrum-before.swift")
             }
             @Step {
-                `.removed`가 오면 ARKit이 해당 Anchor를 더 이상 유지하지 않는 상태입니다. 앱은 그 ID의 드럼을 목록에서 지우고 Entity도 화면에서 제거합니다.
+                **앵커가 제거될 때 정리하는 대상을 찾으세요.** 같은 키보드 ID로 `.removed`가 왔을 때 강조 코드에서 저장 목록, 화면, 마지막 타격 기록에 각각 무슨 일이 일어나는지 확인해 보세요.
+
+                **결과 확인** 해당 ID의 드럼을 목록에서 지우고 `removeFromParent()`로 화면에서 제거합니다. 같은 ID의 마지막 타격 기록도 비웁니다.
 
                 @Code(name: "DrumAppModel.swift", file: "H-T02-S02-P03-DrumAppModel-final.swift", previousFile: "H-T02-S02-P03-DrumAppModel-before.swift")
             }
@@ -57,12 +67,44 @@
 
         @Steps {
             @Step {
-                `TrackedDrum.swift`에서 면의 가로와 깊이를 `anchor.boundingBox`에서 얻고, 면을 키보드 윗면 바로 위에 놓는 부분을 찾습니다. 실기기에서 인식된 키보드를 옆쪽에서도 바라보고 초록색 면이 키보드에 붙어 보이는지 확인합니다.
+                **키보드 옆에서 면이 놓일 높이를 예측하세요.** `TrackedDrum.swift`에서 `anchor.boundingBox`로 가로와 깊이를 구하는 줄과 `feedback.position`을 찾습니다. 키보드 윗면의 Y값이 40mm이고 타격면 설정이 12mm라면 면의 Y값을 계산하세요. 기기에서는 인식된 키보드를 옆에서 봅니다.
+
+                **결과 확인** 면의 위치는 키보드 좌표계에서 Y값 52mm입니다. `hitPlaneY`는 키보드 윗면의 높이에 타격면 설정을 더한 값입니다. 면의 가로와 깊이는 경계의 최댓값에서 최솟값을 뺀 크기입니다.
 
                 @Code(name: "TrackedDrum.swift", file: "H-T02-S03-P01-TrackedDrum-final.swift", previousFile: "H-T02-S03-P01-TrackedDrum-before.swift")
             }
             @Step {
-                키보드를 그대로 둔 채 시야에서 가려 초록색 면과 인식 표시가 사라질 때까지 기다립니다. 잠깐 가려도 추적이 유지될 수 있습니다. 다시 키보드를 보여 주면 같은 키보드 위에 면이 나타나고 상태에 **Apple Magic Keyboard 인식 완료**가 표시되는지 확인합니다.
+                **면이 숨는 경우와 제거되는 경우를 비교하세요.** `.updated`에서 `isTracked=false`가 온 경우와 `.removed`가 온 경우를 앞서 본 코드에 대입합니다. 기기에서는 키보드를 가렸다가 다시 보여 주고 초록색 면과 **Apple Magic Keyboard 인식 완료** 표시가 돌아오는지 확인하세요. 잠깐 가렸을 때는 추적이 유지될 수 있습니다.
+
+                **결과 확인** `isTracked=false`에서는 면을 숨기고 앵커 ID를 목록에 유지합니다. 같은 앵커의 추적이 돌아오면 면을 다시 켤 수 있습니다. `.removed`에서는 그 면을 제거하며 뒤이어 `.added`가 와야 새 면을 만듭니다.
+            }
+        }
+    }
+
+    @Assessments {
+        @MultipleChoice {
+            타격면 표시가 켜진 상태로 키보드를 테이블에서 돌렸더니 같은 ID의 앵커가 `.updated`와 `isTracked=true`를 보냈습니다. 앱은 그 타격면을 어떻게 처리하나요?
+
+            @Choice(isCorrect: true) {
+                기존 면을 유지하고 새 위치와 방향을 적용합니다.
+
+                @Justification(reaction: "맞아요") {
+                    저장해 둔 같은 ID의 Entity에 새 변환을 적용하고, 추적 중이므로 면을 표시합니다.
+                }
+            }
+            @Choice(isCorrect: false) {
+                기존 면을 지우고 항상 새 면을 만듭니다.
+
+                @Justification(reaction: "이벤트를 비교해 보세요") {
+                    새 면을 만드는 코드가 있는 이벤트는 `.added`입니다. `.updated`는 저장된 면을 갱신합니다.
+                }
+            }
+            @Choice(isCorrect: false) {
+                면을 숨기고 키보드가 다시 감지되기를 기다립니다.
+
+                @Justification(reaction: "추적 상태를 확인하세요") {
+                    이 예에서는 `isTracked`가 `true`이므로 면을 켠 상태로 유지합니다.
+                }
             }
         }
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep Swift-DocC tutorial STEP focus and narrow code previews in sync."""
+"""Keep DocC tutorial steps, previews, and practice results usable on the web."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 PATCH_MARKER = "__doccStepSyncV1"
 LEGACY_PATCH_MARKER = "__doccStepSync"
-PATCH_VERSION = "20261202-1"
+PATCH_VERSION = "20261202-2"
 SECTION_START = 'name:"SectionSteps"'
 SECTION_END = '},props:{content:'
 MOBILE_LISTING_MARKER = "docc-mobile-code-preview-header"
@@ -71,6 +71,64 @@ MOBILE_LISTING_COMPUTED = r'''{previewRanges() {
 INDEX_SCRIPT_PATTERN = re.compile(
     r'(<script\b[^>]*\bsrc="[^"]*/js/index\.[^"]+?\.js)'
     r'(?:\?docc-step-sync=[^"]+)?("></script>)'
+)
+STEP_COMPUTED_PATTERN = re.compile(r'(name:"Step"[^\n]*?,computed:\{)')
+STEP_CAPTION_RENDER = (
+    'e.caption&&e.caption.length>0?'
+    't("ContentNode",{staticClass:"caption",attrs:{content:e.caption}}):e._e()'
+)
+STEP_RESULT_RENDER = (
+    'e.practiceResult?t("details",{staticClass:"docc-step-result"},'
+    '[t("summary",[e._v("결과 확인")]),'
+    't("ContentNode",{attrs:{content:e.practiceResult}})],1):'
+    + STEP_CAPTION_RENDER
+)
+STEP_RESULT_COMPUTED = r'''practiceResult() {
+    const paragraph = this.caption?.[0];
+    const marker = paragraph?.inlineContent?.[0];
+    const label = marker?.inlineContent;
+    if (paragraph?.type !== "paragraph" || marker?.type !== "strong"
+        || label?.length !== 1 || label[0].type !== "text" || label[0].text !== "결과 확인"
+        || paragraph.inlineContent.length < 2) {
+        return null;
+    }
+    const inlineContent = paragraph.inlineContent.slice(1);
+    return [{...paragraph, inlineContent}, ...this.caption.slice(1)];
+},'''
+SECTION_TEXT_ONLY_COMPUTED = (
+    "isTextOnly(){return !this.content.some(node=>"
+    "this.isStepNode(node)&&(node.code||node.media||node.runtimePreview))},"
+)
+PRACTICE_STYLES = '''<style id="docc-step-practice-styles">
+.docc-step-result {
+    margin-top: .75rem;
+}
+.docc-step-result > summary {
+    width: fit-content;
+    padding: .375rem .5rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+.docc-step-result > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.docc-step-result[open] > summary {
+    margin-bottom: .5rem;
+}
+@media (min-width: 736px) {
+    .steps.docc-text-only-steps > .content-container {
+        width: min(100%, 44rem);
+        margin: clamp(1.5rem, 4vw, 3rem) auto;
+    }
+    .steps.docc-text-only-steps .step-container:not(:last-child) {
+        margin-bottom: 2rem;
+    }
+}
+</style>
+'''
+PRACTICE_STYLES_PATTERN = re.compile(
+    r'<style id="docc-step-practice-styles">.*?</style>\n?', re.DOTALL
 )
 
 
@@ -187,13 +245,46 @@ def patched_mobile_listing(document: str, path: Path) -> str:
     return document
 
 
+def patched_practice_steps(document: str, path: Path) -> str:
+    if STEP_RESULT_RENDER in document:
+        return document
+
+    document = replace_once(document, STEP_CAPTION_RENDER, STEP_RESULT_RENDER, path)
+    document, computed_count = STEP_COMPUTED_PATTERN.subn(
+        lambda match: match[1] + STEP_RESULT_COMPUTED, document
+    )
+    if computed_count != 1:
+        raise SystemExit(f"DocC Step computed 속성이 하나여야 합니다: {path} ({computed_count}개)")
+
+    document = replace_once(
+        document,
+        'computed:{assetContainerClasses(){',
+        'computed:{' + SECTION_TEXT_ONLY_COMPUTED + 'assetContainerClasses(){',
+        path,
+    )
+    document = replace_once(
+        document,
+        'staticClass:"steps"},[t("div",{staticClass:"content-container"',
+        'staticClass:"steps",class:{"docc-text-only-steps":e.isTextOnly}},'
+        '[t("div",{staticClass:"content-container"',
+        path,
+    )
+    return replace_once(
+        document,
+        'e.isBreakpointSmall?e._e():t("BackgroundTheme",{staticClass:"asset-container"',
+        'e.isBreakpointSmall||e.isTextOnly?e._e():'
+        't("BackgroundTheme",{staticClass:"asset-container"',
+        path,
+    )
+
+
 def topic_update(path: Path) -> tuple[Path, str, str]:
     original = path.read_text(encoding="utf-8")
     start, end = section_bounds(original, path)
     section = original[start:end]
     updated_section = patched_section(section, path)
     updated = original[:start] + updated_section + original[end:]
-    return path, original, patched_mobile_listing(updated, path)
+    return path, original, patched_practice_steps(patched_mobile_listing(updated, path), path)
 
 
 def runtime_path(archive: Path, topic: Path) -> Path:
@@ -244,6 +335,11 @@ def index_updates(archive: Path) -> list[tuple[Path, str, str]]:
             raise SystemExit(
                 f"DocC index JavaScript 태그가 하나여야 합니다: {path} ({count}개)"
             )
+        updated, style_count = PRACTICE_STYLES_PATTERN.subn(lambda _: PRACTICE_STYLES, updated)
+        if style_count == 0:
+            updated = replace_once(updated, "</head>", PRACTICE_STYLES + "</head>", path)
+        elif style_count != 1:
+            raise SystemExit(f"DocC 실습 스타일이 하나여야 합니다: {path} ({style_count}개)")
         updates.append((path, original, updated))
     return updates
 
@@ -283,6 +379,15 @@ def check(archive: Path) -> None:
         or document.count(MOBILE_LISTING_COMPUTED) != 1
     ):
         raise SystemExit(f"DocC 모바일 코드 미리보기 패치가 없습니다: {topic}")
+    practice_required = (
+        STEP_RESULT_RENDER,
+        STEP_RESULT_COMPUTED,
+        SECTION_TEXT_ONLY_COMPUTED,
+        'class:{"docc-text-only-steps":e.isTextOnly}',
+        'e.isBreakpointSmall||e.isTextOnly?e._e():t("BackgroundTheme"',
+    )
+    if any(document.count(value) != 1 for value in practice_required):
+        raise SystemExit(f"DocC STEP 결과 및 글 전용 레이아웃 패치가 없습니다: {topic}")
 
     runtime = runtime_path(archive, topic)
     runtime_document = runtime.read_text(encoding="utf-8")
@@ -295,6 +400,8 @@ def check(archive: Path) -> None:
         matches = INDEX_SCRIPT_PATTERN.findall(document)
         if len(matches) != 1 or f"?docc-step-sync={PATCH_VERSION}" not in document:
             raise SystemExit(f"DocC index JavaScript 캐시 무효화가 없습니다: {path}")
+        if document.count(PRACTICE_STYLES) != 1:
+            raise SystemExit(f"DocC STEP 실습 스타일이 없습니다: {path}")
 
     print(f"DocC STEP-스크롤 동기화 검증: index.html {len(paths)}개")
 

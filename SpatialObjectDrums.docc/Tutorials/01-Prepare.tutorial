@@ -1,11 +1,11 @@
 @Tutorial(time: 15) {
     @Intro(title: "Magic Keyboard로 첫 추적 확인하기") {
-        준비된 Xcode 프로젝트를 Apple Vision Pro에서 실행합니다. 키보드 위에 초록색 면이 나타나면 첫 추적에 성공한 것입니다. 기기 없이 볼 때는 <doc:02-TrackObjects>와 <doc:03-PlayDrums>에서 코드와 도식으로 시작하세요.
+        프로젝트와 공식 샘플을 받아 추적 파일을 지정된 위치에 복사합니다. 각 단계의 **결과 확인**을 펼쳐 파일과 화면을 대조하세요. 기기 없이 준비를 마쳤다면 <doc:02-TrackObjects>와 <doc:03-PlayDrums>에서 코드와 도식으로 실습을 이어갈 수 있습니다.
     }
 
     @Section(title: "Apple 공식 추적 파일 준비하기") {
         @ContentAndMedia {
-            Xcode 27과 visionOS 27 이상의 Apple Vision Pro, 그리고 공식 샘플과 외형이 맞는 Magic Keyboard가 필요합니다. 이 장의 시간은 Xcode 설치와 기기 페어링을 마친 상태를 기준으로 잡았습니다.
+            실물 추적에는 Xcode 27, visionOS 27 이상이 설치된 Apple Vision Pro, 공식 샘플과 외형이 맞는 Magic Keyboard가 필요합니다. 이 장의 시간은 Xcode 설치와 기기 페어링을 마친 상태를 기준으로 잡았습니다. 파일 다운로드와 경로 확인은 기기 없이도 할 수 있습니다.
 
             Apple이 학습한 `.referenceobject` 파일은 ARKit이 실물 키보드를 알아보는 데 쓰는 데이터입니다. 이 장에서는 그 파일을 내려받아 사용합니다.
 
@@ -14,13 +14,19 @@
 
         @Steps {
             @Step {
-                **실습 프로젝트 받기.** [Spatial Object Drums 저장소](https://github.com/hmuzn/2026TechMap_tutorial)의 **Code → Download ZIP**을 눌러 압축을 풉니다. 이미 클론했다면 그 폴더를 사용합니다. 폴더 안에 `SpatialObjectDrums.xcodeproj`가 있는지 확인하세요.
+                **실습 프로젝트 폴더를 확인하세요.** 저장소에서 **Code → Download ZIP**으로 내려받아 압축을 풉니다. 이미 클론했다면 그 폴더를 엽니다. 폴더 안에서 Xcode로 열 파일과 터미널 설치할 때 기준이 될 파일을 찾아보세요. [Spatial Object Drums 저장소](https://github.com/hmuzn/2026TechMap_tutorial)
+
+                **결과 확인** 같은 폴더에 `SpatialObjectDrums.xcodeproj`와 `Makefile`이 있습니다. Xcode에서는 `.xcodeproj`를 열고, 터미널 설치는 이 폴더에서 실행합니다.
             }
             @Step {
-                **Apple 샘플 받기.** [공식 샘플 ZIP](https://docs-assets.developer.apple.com/published/d76adf975589/ExploringObjectTrackingWithARKit.zip)의 압축을 풉니다. Apple 문서에서 직접 찾으려면 샘플 제목 아래의 **Download**를 누릅니다. [Apple의 Object Tracking 샘플 페이지](https://developer.apple.com/documentation/visionos/exploring_object_tracking_with_arkit)
+                **Apple 샘플에서 추적 파일을 찾으세요.** ZIP을 내려받아 압축을 풀고 `Reference Objects` 폴더를 엽니다. Magic Keyboard 이름이 붙은 파일의 전체 이름과 확장자를 확인하세요. Apple 문서에서 받으려면 샘플 제목 아래의 **Download**를 누릅니다. [공식 샘플 ZIP](https://docs-assets.developer.apple.com/published/d76adf975589/ExploringObjectTrackingWithARKit.zip) · [Apple의 Object Tracking 샘플 페이지](https://developer.apple.com/documentation/visionos/exploring_object_tracking_with_arkit)
+
+                **결과 확인** 복사할 파일은 `Apple_Magic_Keyboard.referenceobject`입니다.
             }
             @Step {
-                **추적 파일 복사하기.** 압축을 푼 폴더의 `Reference Objects/Apple_Magic_Keyboard.referenceobject`를 실습 프로젝트의 `SpatialObjectDrums/Resources/ReferenceObjects/`에 복사합니다. 제공된 Xcode 프로젝트는 이 파일 이름과 경로를 이미 참조합니다.
+                **추적 파일의 출발지와 도착지를 대조하세요.** Finder 캡처에서 원본 폴더 이름을 확인합니다. `Reference Objects/Apple_Magic_Keyboard.referenceobject`를 실습 프로젝트의 `SpatialObjectDrums/Resources/ReferenceObjects/`에 복사한 뒤 프로젝트 쪽에서 파일을 찾아보세요.
+
+                **결과 확인** Apple 샘플의 원본 폴더는 공백이 있는 `Reference Objects`입니다. Xcode 프로젝트는 공백이 없는 `ReferenceObjects` 폴더에 복사한 `Apple_Magic_Keyboard.referenceobject`를 이미 참조합니다.
 
                 @Image(source: "finder-magic-keyboard-reference.png", alt: "Apple 샘플을 풀어 Finder로 연 Reference Objects 폴더와 Apple_Magic_Keyboard.referenceobject 파일")
             }
@@ -34,13 +40,19 @@
 
         @Steps {
             @Step {
-                **앱 창 열기.** Xcode 27에서 `SpatialObjectDrums.xcodeproj`를 엽니다. 앱 타깃의 **Signing & Capabilities**에서 팀을 선택하고, 실행 대상으로 페어링한 **Apple Vision Pro**를 골라 **Run**을 누릅니다. 기기에서 **Spatial Object Drums** 창이 열리는지 확인합니다.
+                **목표에 맞는 실행 대상을 고르세요.** 앱 창 열기와 실물 추적에 사용할 대상을 위 안내에서 각각 찾아보세요. Xcode 27에서 `SpatialObjectDrums.xcodeproj`를 열고, 앱 창만 확인하려면 **visionOS 27 Simulator**에서 **Run**을 누릅니다. 실기기에서는 **Signing & Capabilities**에서 팀을 선택하고 페어링한 **Apple Vision Pro**를 실행 대상으로 설정한 뒤 **Run**을 누릅니다.
+
+                **결과 확인** Simulator에 **Spatial Object Drums** 창이 열리면 앱 실행을 확인한 것입니다. Apple Vision Pro에서는 창이 열린 뒤 다음 단계에서 실물 추적 상태를 확인합니다.
             }
             @Step {
-                **초록색 면 확인하기.** 앱 창의 **연주 감도 설정**에서 **초록색 타격면 표시**가 켜져 있는지 확인합니다. 키보드를 밝은 테이블 위에 놓고 **Start Drumming**을 누릅니다. 손 추적과 주변 공간 접근 요청을 허용한 뒤, 키보드 윗면 가까이에 초록색 면이 생기는지 살펴보세요.
+                **실물 인식 표시를 구분하세요.** 앱 창이 열렸을 때와 키보드 위에 초록색 면이 붙었을 때 중 어느 쪽이 실물 추적을 확인한 것인지 골라 보세요. 기기에서는 **연주 감도 설정 → 초록색 타격면 표시**를 켠 상태로 키보드를 밝은 테이블에 놓고 **Start Drumming**을 누릅니다. 손 추적과 주변 공간 접근 요청을 허용한 뒤 키보드 윗면을 살펴보세요.
+
+                **결과 확인** 키보드 윗면 가까이에 초록색 면이 붙어 보이면 실물 추적을 확인한 것입니다. 앱 창이 열렸을 때 확인한 범위는 앱 실행까지입니다.
             }
             @Step {
-                **막혔을 때 확인하기.** 파일 누락 오류가 나면 복사 위치와 이름부터 확인하세요. **SpatialObjectDrums** 타깃의 **Build Phases → Copy Bundle Resources**에서 공식 파일 항목을 확인할 수 있습니다(Xcode 26.6 캡처). 앱이 열렸는데 면이 안 보이면 권한과 조명을 확인하고 키보드 윗면과 옆면을 보여 주세요. 샘플과 외형이 다른 물체는 <doc:04-TrainReferenceObject>를 참고하세요.
+                **파일 누락과 실물 인식 문제를 구분하세요.** Xcode 26.6 캡처의 **SpatialObjectDrums → Build Phases → Copy Bundle Resources**에서 공식 파일 항목을 찾아 복사한 파일과 대조하세요. 파일 누락 오류가 나면 복사 위치와 이름을, 앱은 열리지만 면이 안 보이면 접근 권한과 조명을 확인합니다. 키보드의 윗면과 옆면을 보여 주고, 샘플과 외형이 다른 물체는 <doc:04-TrainReferenceObject>를 참고하세요.
+
+                **결과 확인** **Copy Bundle Resources**의 공식 파일 항목은 `Apple_Magic_Keyboard.referenceobject`입니다. 프로젝트 폴더에 복사한 파일과 이름이 일치합니다.
 
                 @Image(source: "xcode-copy-bundle-resources.png", alt: "Xcode의 SpatialObjectDrums 앱 타깃에서 Build Phases를 열고 Copy Bundle Resources의 Apple_Magic_Keyboard.referenceobject 위치를 보여 주는 화면")
             }
