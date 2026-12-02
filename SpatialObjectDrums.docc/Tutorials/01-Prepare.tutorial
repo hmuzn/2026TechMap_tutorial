@@ -40,9 +40,11 @@
 
         @Steps {
             @Step {
-                **목표에 맞는 실행 대상을 고르세요.** 앱 창 열기와 실물 추적에 사용할 대상을 위 안내에서 각각 찾아보세요. Xcode 27에서 `SpatialObjectDrums.xcodeproj`를 열고, 앱 창만 확인하려면 **visionOS 27 Simulator**에서 **Run**을 누릅니다. 실기기에서는 **Signing & Capabilities**에서 팀을 선택하고 페어링한 **Apple Vision Pro**를 실행 대상으로 설정한 뒤 **Run**을 누릅니다.
+                **목표에 맞는 실행 대상을 고르세요.** 앱 창 열기와 실물 추적에 사용할 대상을 위 안내에서 각각 찾아보세요. Xcode 27에서 `SpatialObjectDrums.xcodeproj`를 열고, 앱 창만 확인하려면 **visionOS 27 Simulator**에서 **Run**을 누릅니다. 실기기에서는 **Signing & Capabilities**에서 팀을 선택하고 페어링한 **Apple Vision Pro**를 실행 대상으로 설정한 뒤 **Run**을 누릅니다. 그림은 Xcode 26.6과 visionOS 26.5 Simulator에서 앱 창을 확인하도록 조정한 별도 복사본의 화면입니다.
 
                 **결과 확인** Simulator에 **Spatial Object Drums** 창이 열리면 앱 실행을 확인한 것입니다. Apple Vision Pro에서는 창이 열린 뒤 다음 단계에서 실물 추적 상태를 확인합니다.
+
+                @Image(source: "simulator-app-window-26-5.png", alt: "visionOS 26.5 Simulator에서 화면 확인용 복사본을 실행한 실제 첫 창. Spatial Object Drums 제목, 연주 감도 설정, Start Drumming 버튼이 보인다.")
             }
             @Step {
                 **실물 인식 표시를 구분하세요.** 앱 창이 열렸을 때와 키보드 위에 초록색 면이 붙었을 때 중 어느 쪽이 실물 추적을 확인한 것인지 골라 보세요. 기기에서는 **연주 감도 설정 → 초록색 타격면 표시**를 켠 상태로 키보드를 밝은 테이블에 놓고 **Start Drumming**을 누릅니다. 손 추적과 주변 공간 접근 요청을 허용한 뒤 키보드 윗면을 살펴보세요.
@@ -50,7 +52,7 @@
                 **결과 확인** 키보드 윗면 가까이에 초록색 면이 붙어 보이면 실물 추적을 확인한 것입니다. 앱 창이 열렸을 때 확인한 범위는 앱 실행까지입니다.
             }
             @Step {
-                **파일 누락과 실물 인식 문제를 구분하세요.** Xcode 26.6 캡처의 **SpatialObjectDrums → Build Phases → Copy Bundle Resources**에서 공식 파일 항목을 찾아 복사한 파일과 대조하세요. 파일 누락 오류가 나면 복사 위치와 이름을, 앱은 열리지만 면이 안 보이면 접근 권한과 조명을 확인합니다. 키보드의 윗면과 옆면을 보여 주고, 샘플과 외형이 다른 물체는 <doc:04-TrainReferenceObject>를 참고하세요.
+                **파일 누락과 실물 인식 문제를 구분하세요.** Xcode 26.6 캡처의 **SpatialObjectDrums → Build Phases → Copy Bundle Resources**에서 공식 파일 항목을 찾아 복사한 파일과 대조하세요. 파일 누락 오류가 나면 복사 위치와 이름을 확인합니다. Xcode 26.6에서 빌드 중 `Unsupported version 2.0`이 나오면 이 장의 요구사항인 Xcode 27을 선택합니다. 앱은 열리지만 면이 안 보이면 접근 권한과 조명을 확인하고 키보드의 윗면과 옆면을 보여 주세요. 샘플과 외형이 다른 물체는 <doc:04-TrainReferenceObject>를 참고하세요.
 
                 **결과 확인** **Copy Bundle Resources**의 공식 파일 항목은 `Apple_Magic_Keyboard.referenceobject`입니다. 프로젝트 폴더에 복사한 파일과 이름이 일치합니다.
 
