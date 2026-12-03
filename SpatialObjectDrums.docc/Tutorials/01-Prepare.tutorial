@@ -1,11 +1,11 @@
 @Tutorial(time: 15) {
     @Intro(title: "Magic Keyboard로 첫 추적 확인하기") {
-        프로젝트와 공식 샘플을 받아 추적 파일을 지정된 위치에 복사합니다. 각 단계의 **결과 확인**을 펼쳐 파일과 화면을 대조하세요. 기기 없이 준비를 마쳤다면 <doc:02-TrackObjects>와 <doc:03-PlayDrums>에서 코드와 도식으로 실습을 이어갈 수 있습니다.
+        Magic Keyboard는 Apple이 추적 파일을 제공하는 실습 예제입니다. 프로젝트와 공식 샘플을 받아 추적 파일을 지정된 위치에 복사합니다. 각 단계의 **결과 확인**을 펼쳐 파일과 화면을 대조하세요. 기기 없이 준비를 마쳤다면 <doc:02-TrackObjects>와 <doc:03-PlayDrums>에서 코드와 도식으로 실습을 이어갈 수 있습니다.
     }
 
     @Section(title: "Apple 공식 추적 파일 준비하기") {
         @ContentAndMedia {
-            실물 추적에는 Xcode 27, visionOS 27 이상이 설치된 Apple Vision Pro, 공식 샘플과 외형이 맞는 Magic Keyboard가 필요합니다. 이 장의 시간은 Xcode 설치와 기기 페어링을 마친 상태를 기준으로 잡았습니다. 파일 다운로드와 경로 확인은 기기 없이도 할 수 있습니다.
+            이 예제의 실물 추적에는 Xcode 27, visionOS 27 이상이 설치된 Apple Vision Pro, 공식 샘플과 외형이 맞는 Magic Keyboard가 필요합니다. 이 장의 시간은 Xcode 설치와 기기 페어링을 마친 상태를 기준으로 잡았습니다. 파일 다운로드와 경로 확인은 기기 없이도 할 수 있습니다.
 
             Apple이 학습한 `.referenceobject` 파일은 ARKit이 실물 키보드를 알아보는 데 쓰는 데이터입니다. 이 장에서는 그 파일을 내려받아 사용합니다.
 

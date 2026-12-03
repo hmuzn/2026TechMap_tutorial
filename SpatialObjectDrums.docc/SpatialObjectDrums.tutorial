@@ -1,11 +1,11 @@
-@Tutorials(name: "Spatial Object Drums") {
-    @Intro(title: "Magic Keyboard를 공간 드럼으로") {
-        Apple Vision Pro에서 Magic Keyboard 위에 초록색 면을 띄우고, 검지를 그 면 아래로 통과시켜 키보드 위치에서 타격음을 재생해 봅니다.
+@Tutorials(name: "커스텀 공간 드럼 만들기") {
+    @Intro(title: "커스텀 공간 드럼 만들기") {
+        Apple Vision Pro로 주변 물체를 추적하고, 그 위에 가상의 타격면을 띄워 공간 드럼을 만듭니다. 검지가 타격면을 위에서 아래로 지나가면 물체가 놓인 위치에서 타격음이 납니다.
 
-        브라우저에서 공식 샘플 파일을 찾고, 코드와 도식으로 키보드 인식과 타격 결과를 예측해 보세요. 각 단계의 **결과 확인**에서 답을 대조할 수 있습니다. Vision Pro가 있다면 준비 장에서 Xcode 프로젝트를 실행해 실제 반응도 확인할 수 있습니다.
+        본편에서는 Apple이 미리 학습한 추적 파일(Reference Object)을 제공하는 Magic Keyboard를 예제로 사용합니다. 브라우저에서도 코드와 도식으로 물체 인식과 타격 판정의 원리를 따라갈 수 있습니다.
     }
 
-    @Chapter(name: "Magic Keyboard 실습") {
+    @Chapter(name: "Magic Keyboard로 따라 하기") {
         @Image(source: "keyboard-hit-test.svg", alt: "키보드 위의 수평 타격면을 검지가 통과하는 위치를 옆면과 윗면에서 설명한 도식")
 
         @TutorialReference(tutorial: "doc:01-Prepare")
@@ -13,8 +13,8 @@
         @TutorialReference(tutorial: "doc:03-PlayDrums")
     }
 
-    @Chapter(name: "선택 실습") {
-        다른 실물을 추적하고 싶다면 Create ML에서 그 물체의 Reference Object를 준비합니다.
+    @Chapter(name: "내 물체에 적용하기") {
+        드럼으로 만들고 싶은 물체의 3D 모델을 준비하세요. 선택 실습에서 Create ML로 그 물체의 Reference Object를 만들어 앱에 추가합니다.
 
         @Image(source: "reference-object-training-pipeline.png", alt: "USDZ를 준비하고 Create ML로 학습한 파일을 앱과 실기기에서 확인하는 과정")
 

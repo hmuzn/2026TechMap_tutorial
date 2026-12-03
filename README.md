@@ -1,14 +1,14 @@
-# Spatial Object Drums — Magic Keyboard
+# 커스텀 공간 드럼 만들기
 
-Apple Vision Pro에서 Magic Keyboard 위에 초록색 타격면을 띄웁니다. 검지가 면을 안쪽에서 위에서 아래로 통과하면 추적 중인 키보드 위치에서 Wood Block 소리가 납니다.
+Apple Vision Pro로 주변 물체를 추적하고, 그 위에 가상의 타격면을 띄워 공간 드럼을 만듭니다. 예제에서는 Magic Keyboard 위의 초록색 타격면을 검지로 위에서 아래로 통과하면 키보드 위치에서 Wood Block 소리가 납니다.
 
-제공된 Xcode 프로젝트를 실행한 뒤, 물체 추적 결과에 가상 콘텐츠를 붙이고 검지의 움직임을 키보드 기준 좌표에서 판정하는 코드를 살펴봅니다. 다른 물체용 Reference Object를 만드는 Create ML 실습은 별도 장에 있습니다.
+본편은 Apple이 미리 학습한 Magic Keyboard용 Reference Object로 시작합니다. 물체 추적 결과에 타격면을 붙이고 검지의 움직임을 물체 기준 좌표에서 판정하는 코드를 살펴봅니다. 선택 실습에서는 Create ML로 내 물체의 Reference Object를 만들어 앱에 추가합니다.
 
 **웹 튜토리얼:** [https://hmuzn.github.io/2026TechMap_tutorial/tutorials/spatialobjectdrums/](https://hmuzn.github.io/2026TechMap_tutorial/tutorials/spatialobjectdrums/)
 
 > **최근에 무엇이 바뀌었나요?** 2026년 10월 타격 안정성·양손 연주·설정 UI·자동 테스트 업데이트는 [`UPDATE_NOTES.md`](UPDATE_NOTES.md)에서 변경 전후 비교와 함께 확인할 수 있습니다.
 
-## 요구 사항
+## Magic Keyboard 예제를 실기기에서 실행할 때
 
 - Xcode 27과 visionOS 27 SDK를 설치한 Apple Silicon Mac
 - visionOS 27 이상의 페어링된 Apple Vision Pro
@@ -74,7 +74,7 @@ Apple 문서는 샘플이 대응하는 Magic Keyboard의 정확한 세대와 치
 
 ### Xcode에서 보기
 
-처음 클론한 저장소라면 위 방법으로 공식 파일을 설치합니다. 그다음 Xcode 27에서 **Product > Build Documentation**을 선택합니다. Developer Documentation 창의 **Spatial Object Drums > Tutorials**에서 본편과 선택 실습을 볼 수 있습니다.
+처음 클론한 저장소라면 위 방법으로 공식 파일을 설치합니다. 그다음 Xcode 27에서 **Product > Build Documentation**을 선택합니다. Developer Documentation 창에서 **커스텀 공간 드럼 만들기**를 열면 본편과 선택 실습을 볼 수 있습니다.
 
 브라우저에서 빠르게 미리 보려면 저장소 루트에서 다음 명령을 실행하고 터미널에 표시되는 로컬 주소를 엽니다.
 
